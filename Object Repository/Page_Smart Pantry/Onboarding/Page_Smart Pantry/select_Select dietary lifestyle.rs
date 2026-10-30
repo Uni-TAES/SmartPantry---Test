@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>select_Select dietary lifestyle</name>
+   <tag></tag>
+   <elementGuidId>4ad373e8-e0aa-4ff0-91f6-30c4f4448955</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'dietaryLifestyle']</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#dietaryLifestyle</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:label=&quot;Select dietary lifestyle:&quot;i</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>5271020b-9c96-4a01-b92f-15924f2d167a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>dietaryLifestyle</value>
+      <webElementGuid>4b7b109e-fd21-497b-b345-711ee34fa80e</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>NoneVegetarianVegan</value>
+      <webElementGuid>55e13a75-0d41-4dea-8ddb-c6cd284919b3</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-8f8ffe62bab6e73b9d36f0737e17aeb0</value>
+      <webElementGuid>00c7f407-ec37-45d8-b3c0-de87865fda6a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'dietaryLifestyle']</value>
+      <webElementGuid>26b0c5ba-3e54-45b7-bed2-d136a02f1751</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'dietaryLifestyle']</value>
+      <webElementGuid>f7e12eaa-77f8-425f-aebe-254fac8dbe01</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//select[@id = 'dietaryLifestyle' and (text() = 'NoneVegetarianVegan' or . = 'NoneVegetarianVegan')]</value>
+      <webElementGuid>22fc6657-a7eb-4777-a780-b460ae27a8e7</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

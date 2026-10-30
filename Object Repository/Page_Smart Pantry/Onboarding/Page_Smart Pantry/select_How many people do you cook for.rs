@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>select_How many people do you cook for</name>
+   <tag></tag>
+   <elementGuidId>3fe860c0-0bf0-48ca-929b-a88e91cb4937</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>CSS</key>
+         <value>#servingCount</value>
+      </entry>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'servingCount']</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:label=&quot;How many people do you cook for?&quot;i</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>f5df989d-9e2a-4f85-9a13-67ef5d6fb12a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>servingCount</value>
+      <webElementGuid>74439aa4-aca5-4ce7-82d8-53542d52363a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>1246</value>
+      <webElementGuid>8874a025-3534-4e0c-9053-7c86410d1f87</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-f3274810548e663ee6b60cfdbd8c2ab2</value>
+      <webElementGuid>8d0e273f-9d6b-4bd2-bcc6-aec8b754d503</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'servingCount']</value>
+      <webElementGuid>42f28e1d-4c14-4f0b-92fe-9e3cd148416c</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'servingCount']</value>
+      <webElementGuid>85cc3e28-480c-4b81-a3ca-cfa150552a9d</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//select[@id = 'servingCount' and (text() = '1246' or . = '1246')]</value>
+      <webElementGuid>85a6d2d3-5916-4c56-bffc-3f8d04bea51a</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>
