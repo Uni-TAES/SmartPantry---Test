@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>select_Active household</name>
+   <tag></tag>
+   <elementGuidId>27534531-5de3-4c92-a6eb-08aad695cbdb</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>CSS</key>
+         <value>#profile-switcher</value>
+      </entry>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'profile-switcher']</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>select</value>
+      <webElementGuid>b621624d-27dc-4e53-b19c-4cfaf623a7eb</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>profile-switcher</value>
+      <webElementGuid>ba27a350-bc0f-4788-8bf0-9bf4f0281b55</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>value</name>
+      <type>Main</type>
+      <value>09e02eb5-7b1a-4a55-8446-3f5972fbc9c9</value>
+      <webElementGuid>4672eaff-eb43-4c2e-8eec-6d2cf2df75a9</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>My Household</value>
+      <webElementGuid>9f16c652-8743-4690-9f8d-3c706d928e73</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-fb1861e40d7bbafee1b998edde32ac52</value>
+      <webElementGuid>53666d24-8526-4ae5-a993-b7b55165ad7a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'profile-switcher']</value>
+      <webElementGuid>60e35e60-6c08-4264-aac6-d8fe039ecf13</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'profile-switcher']</value>
+      <webElementGuid>2c51fb36-47b2-469a-a021-8005e0842b20</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//select[@id = 'profile-switcher' and (text() = 'My Household' or . = 'My Household')]</value>
+      <webElementGuid>e7745554-eb5a-4382-bc5d-550f3c2fbfc7</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>
