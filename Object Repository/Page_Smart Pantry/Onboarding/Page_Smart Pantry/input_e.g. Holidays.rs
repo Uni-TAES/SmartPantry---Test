@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>input_e.g. Holidays</name>
+   <tag></tag>
+   <elementGuidId>f8a0e458-cc14-4e28-b4f4-4863e23a9d1d</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'householdName']</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#householdName</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>cfb4a49f-3626-4163-a27d-5fa8f3dfc924</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>householdName</value>
+      <webElementGuid>9d1c1d16-0967-4be4-ae15-cb373534e639</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>text</value>
+      <webElementGuid>e0fde9c0-974d-42d1-954d-38be702c5388</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>placeholder</name>
+      <type>Main</type>
+      <value>e.g. Holidays</value>
+      <webElementGuid>d18a7d3d-d5bc-4c53-9135-bfd62cb78ebf</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-b14733b940f0a8d2baf77e55c5567fc2</value>
+      <webElementGuid>8be06ed7-7964-4709-92f6-5ab2bd6a4c5c</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'householdName']</value>
+      <webElementGuid>fa30ae34-b8b8-4675-a97f-065e2744f28f</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'householdName']</value>
+      <webElementGuid>606e3ae3-0d8e-4c88-8430-75a482ac1ae0</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//input[@id = 'householdName' and @type = 'text' and @placeholder = 'e.g. Holidays']</value>
+      <webElementGuid>b1143ad9-2de2-453f-a25e-c3416c255297</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

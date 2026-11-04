@@ -62,3 +62,21 @@ Feature: Onboarding Household Profile
 	    And I complete the household setup
 	    Then the household profile should be saved
 	    And the household profile should be the active default profile
+	@AC07
+
+    Scenario: User can confirm having no food allergies
+        Given I am a new user
+        When I launch the application for the first time
+        And I select no food allergies
+        And I complete the household setup
+        Then the household profile should have no food allergies
+
+
+    @AC08
+    Scenario: User can set a custom household profile name
+        Given I am a new user
+        When I launch the application for the first time
+        And I enter "Family Holidays" as the household profile name
+        And I add "Peanuts" as a food allergy
+        And I complete the household setup
+        Then the household profile should have the name "Family Holidays"

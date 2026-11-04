@@ -190,4 +190,39 @@ class Onboarding {
 
         println("Verified that household profile is the default profile")
     }
+	
+	@When("I select no food allergies")
+	def selectNoFoodAllergies() {
+		WebUI.click(
+			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_I have no food allergies')
+		)
+	}
+	
+	@Then("the household profile should have no food allergies")
+	def verifyNoFoodAllergies() {
+		def profile = getStoredProfile()
+
+		assert profile.allergies != null && profile.allergies.isEmpty() :
+			"Expected no food allergies, but found: ${profile.allergies}"
+
+		println("Verified that household has no food allergies")
+	}
+	
+	@When("I enter {string} as the household profile name")
+	def enterHouseholdProfileName(String name) {
+		WebUI.setText(
+			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_e.g. Holidays'),
+			name
+		)
+	}
+
+	@Then("the household profile should have the name {string}")
+	def verifyHouseholdProfileName(String name) {
+		def profile = getStoredProfile()
+
+		assert profile.name == name :
+			"Expected household profile name '${name}', but found '${profile.name}'"
+
+		println("Verified household profile name: ${profile.name}")
+	}
 }

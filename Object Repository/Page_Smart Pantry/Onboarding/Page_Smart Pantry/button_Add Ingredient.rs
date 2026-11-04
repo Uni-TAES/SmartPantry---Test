@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
+         <value>//*[(name() = 'section') and (position() = 5)]//*[@type = 'button']</value>
       </entry>
       <entry>
          <key>CSS</key>
@@ -29,7 +29,7 @@
       <name>tag</name>
       <type>Main</type>
       <value>button</value>
-      <webElementGuid>f8eda215-0ff9-492a-9b77-d96f0edf32bb</webElementGuid>
+      <webElementGuid>fbec4131-b80f-4697-97ac-e4c7bc19e16c</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
@@ -37,7 +37,7 @@
       <name>type</name>
       <type>Main</type>
       <value>button</value>
-      <webElementGuid>15cea2ce-de4b-4986-88a2-e369a598abf0</webElementGuid>
+      <webElementGuid>44f67ed0-0480-49d0-b9ad-f41ed8d0650f</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
@@ -45,7 +45,7 @@
       <name>text</name>
       <type>Main</type>
       <value>Add Ingredient</value>
-      <webElementGuid>8c08941c-2bc8-4af6-bfed-cbc53dc52984</webElementGuid>
+      <webElementGuid>26d11b01-48a9-41f4-82fa-ffb504e608cc</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -53,7 +53,7 @@
       <name>parent</name>
       <type>Main</type>
       <value>md5.v1-e0b3430f357f3323909344e73055dad4</value>
-      <webElementGuid>7e6af5e6-efcd-45b7-b43c-50637f1fb267</webElementGuid>
+      <webElementGuid>ee9d645c-1500-48e8-ba7e-46e5fd924ab2</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -61,7 +61,7 @@
       <name>xpath</name>
       <type>Main</type>
       <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
-      <webElementGuid>d7f692de-580a-4c24-8b6a-bcdecf38df27</webElementGuid>
+      <webElementGuid>a81c642e-69e0-4953-b3f2-d058a9ea4190</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
@@ -69,7 +69,7 @@
       <name>xpath:attributes</name>
       <type>Main</type>
       <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
-      <webElementGuid>9c745b31-fece-4bc6-8b3a-de24da76efa1</webElementGuid>
+      <webElementGuid>7d05c179-0176-40ae-aab3-d6c6f491a6ce</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
@@ -77,6 +77,6 @@
       <name>xpath:customAttributes</name>
       <type>Main</type>
       <value>//button[@type = 'button' and (text() = 'Add Ingredient' or . = 'Add Ingredient')]</value>
-      <webElementGuid>bc47e6a4-856e-4ae0-abd3-0715152ef174</webElementGuid>
+      <webElementGuid>070e1cbe-8b5f-4a79-871a-01b01d893c17</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
