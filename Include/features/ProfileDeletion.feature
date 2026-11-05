@@ -1,7 +1,5 @@
-
 @US04
 Feature: Delete Household Profiles
-
   @AC01
   Scenario: User can delete a household profile
     Given I am a user with multiple household profiles

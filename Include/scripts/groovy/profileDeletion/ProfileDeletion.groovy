@@ -1,225 +1,300 @@
+
 package profileDeletion
 
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.testobject.ConditionType
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
-import com.kms.katalon.core.model.FailureHandling
 
-import io.cucumber.java.en.And
 import io.cucumber.java.en.Given
-import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
+import io.cucumber.java.en.And
+import io.cucumber.java.en.Then
+import io.cucumber.java.After
 
 import groovy.json.JsonOutput
 
 class ProfileDeletion {
 
-    static final String BASE_URL = 'http://localhost:5173'
-    static final String PROFILE_ID_1 = 'profile-123'
-    static final String PROFILE_ID_2 = 'profile-456'
+	static final String BASE_URL = 'http://localhost:5173'
 
-    // Cria um perfil de teste
-    def createProfile(String id, String name, boolean isDefault) {
+	static final String PROFILE_ID_1 = 'profile-123'
+	static final String PROFILE_ID_2 = 'profile-456'
 
-        def now = new Date().toInstant().toString()
+	// CREATE PROFILE
 
-        return [
-            id: id,
-            name: name,
-            servingCount: 4,
-            dietaryLifestyle: 'None',
-            allergies: ['Peanuts'],
-            excludedIngredients: ['Mushrooms'],
-            isDefault: isDefault,
-            createdAt: now,
-            updatedAt: now
-        ]
-    }
+	def createProfile(String id, String name, boolean isDefault) {
 
-    // Cria os perfis no localStorage
-    def prepareProfiles(boolean multiple) {
+		String now = new Date().toInstant().toString()
 
-        def profiles = [
-            createProfile(PROFILE_ID_1, 'My Household', true)
-        ]
+		return [
+			id: id,
+			name: name,
+			servingCount: 4,
+			dietaryLifestyle: 'None',
+			allergies: ['Peanuts'],
+			excludedIngredients: ['Mushrooms'],
+			isDefault: isDefault,
+			createdAt: now,
+			updatedAt: now
+		]
+	}
 
-        if (multiple) {
-            profiles.add(
-                createProfile(PROFILE_ID_2, 'Second Household', false)
-            )
-        }
+	// CSS SELECTOR
 
-        def data = [
-            profiles: profiles,
-            activeProfileId: PROFILE_ID_1
-        ]
+	TestObject findByCss(String selector) {
 
-        String json = JsonOutput.toJson(data)
+		TestObject object = new TestObject()
 
-        WebUI.executeJavaScript(
-            "localStorage.setItem('profiles', ${JsonOutput.toJson(json)})",
-            null
-        )
+		object.addProperty(
+			'css',
+			ConditionType.EQUALS,
+			selector
+		)
 
-        WebUI.navigateToUrl(BASE_URL + '/dashboard')
-        WebUI.waitForPageLoad(10)
+		return object
+	}
 
-        WebUI.waitForElementVisible(
-            findByCss('.profile-circle'),
-            10
-        )
-    }
+	// PREPARE PROFILES
 
-    // Cria um TestObject através de CSS
-    TestObject findByCss(String selector) {
+	def prepareProfiles(boolean multiple) {
 
-        TestObject object = new TestObject()
+		def profiles = [
+			createProfile(
+				PROFILE_ID_1,
+				'My Household',
+				true
+			)
+		]
 
-        object.addProperty(
-            'css',
-            ConditionType.EQUALS,
-            selector
-        )
+		if (multiple) {
 
-        return object
-    }
-
-    // Abre o browser
-    def startTest(boolean multiple) {
-
-        WebUI.openBrowser('')
-        WebUI.navigateToUrl(BASE_URL)
-        WebUI.waitForPageLoad(10)
-
-        prepareProfiles(multiple)
-    }
-
-    // GIVEN: dois perfis existentes
-    @Given("I am a user with multiple household profiles")
-    def userWithMultipleProfiles() {
-        startTest(true)
-    }
-
-    // GIVEN: um perfil existente
-    @Given("I am a user with an existing household profile")
-    def userWithExistingProfile() {
-        startTest(false)
-    }
-
-    // AND: um perfil está ativo
-    @And("one household profile is active")
-    def oneProfileIsActive() {
-
-        def activeId = WebUI.executeJavaScript(
-            "return JSON.parse(localStorage.getItem('profiles')).activeProfileId",
-            null
-        )
-
-        assert activeId == PROFILE_ID_1:
-            "Expected ${PROFILE_ID_1} to be active, but got ${activeId}"
-    }
-
-    // WHEN: abre o menu do perfil
-    @When("I open the profile menu")
-    def openProfileMenu() {
-
-        WebUI.click(
-            findByCss('.profile-circle')
-        )
-    }
-
-    // WHEN: clica no botão eliminar
-    @And("I click on the delete button")
-    def clickDeleteButton() {
-
-        WebUI.waitForElementVisible(
-            findByCss('.btn-delete'),
-            5
-        )
-
-        WebUI.click(
-            findByCss('.btn-delete')
-        )
-    }
-
-    @And("I confirm the deletion")
-		def confirmDeletion() {
-		
-		    WebUI.waitForAlert(5)
-		    WebUI.acceptAlert()
-		
-		    if (WebUI.waitForAlert(3, FailureHandling.OPTIONAL)) {
-		        WebUI.acceptAlert()
-		    }
+			profiles.add(
+				createProfile(
+					PROFILE_ID_2,
+					'Second Household',
+					false
+				)
+			)
 		}
 
-    // THEN: verifica a confirmação
-    @Then("a confirmation dialog should be displayed")
-		def verifyConfirmationDialog() {
-		
-		    WebUI.waitForAlert(5)
-		
-		    WebUI.dismissAlert()
-		
-		    WebUI.closeBrowser()
+		def data = [
+			profiles: profiles,
+			activeProfileId: PROFILE_ID_1
+		]
+
+		String json = JsonOutput.toJson(data)
+
+		WebUI.navigateToUrl(BASE_URL + '/')
+
+		WebUI.waitForPageLoad(15)
+
+		WebUI.executeJavaScript(
+			"localStorage.setItem('profiles', ${JsonOutput.toJson(json)})",
+			null
+		)
+
+		// Reload application so Pinia loads test data
+
+		WebUI.navigateToUrl(BASE_URL + '/profile')
+
+		WebUI.waitForPageLoad(15)
+
+		WebUI.waitForElementVisible(
+			findByCss('.delete-button'),
+			15
+		)
+	}
+
+	// START
+
+	def startTest(boolean multiple) {
+
+		WebUI.openBrowser('')
+
+		WebUI.navigateToUrl(BASE_URL)
+
+		WebUI.waitForPageLoad(15)
+
+		prepareProfiles(multiple)
+	}
+
+	// GIVEN
+
+	@Given("I am a user with multiple household profiles")
+	def userWithMultipleProfiles() {
+
+		startTest(true)
+	}
+
+	@Given("I am a user with an existing household profile")
+	def userWithExistingProfile() {
+
+		// AC02 also needs another profile because
+		// the application prevents deleting the last profile.
+
+		startTest(true)
+	}
+
+	@And("one household profile is active")
+	def oneProfileIsActive() {
+
+		def activeId = WebUI.executeJavaScript(
+			"return JSON.parse(localStorage.getItem('profiles')).activeProfileId",
+			null
+		)
+
+		assert activeId == PROFILE_ID_1:
+			"Expected profile-123 to be active, got ${activeId}"
+	}
+
+	// WHEN
+
+	@When("I open the profile menu")
+	def openProfileMenu() {
+
+		WebUI.navigateToUrl(BASE_URL + '/profile')
+
+		WebUI.waitForPageLoad(15)
+
+		WebUI.waitForElementVisible(
+			findByCss('.delete-button'),
+			15
+		)
+	}
+
+	@And("I click on the delete button")
+	def clickDeleteButton() {
+
+		TestObject button = findByCss('.delete-button')
+
+		WebUI.waitForElementVisible(button, 15)
+
+		WebUI.waitForElementClickable(button, 15)
+
+		WebUI.click(button)
+	}
+
+	@When("I delete the active household profile")
+	def deleteActiveProfile() {
+
+		TestObject button = findByCss('.delete-button')
+
+		WebUI.waitForElementVisible(button, 15)
+
+		WebUI.waitForElementClickable(button, 15)
+
+		WebUI.click(button)
+	}
+
+	@And("I confirm the deletion")
+	def confirmDeletion() {
+
+		WebUI.waitForAlert(10)
+
+		WebUI.acceptAlert()
+	}
+
+	// AC01
+
+	@Then("the selected household profile should no longer be displayed")
+	def verifyProfileDeleted() {
+
+		WebUI.waitForPageLoad(15)
+
+		WebUI.waitForElementVisible(
+			findByCss('a[href="/profiles"]'),
+			15
+		)
+
+		def profilesData = WebUI.executeJavaScript(
+			"return JSON.parse(localStorage.getItem('profiles'))",
+			null
+		)
+
+		assert profilesData != null:
+			"Profiles data is missing"
+
+		assert profilesData.profiles.size() == 1:
+			"Expected one profile, found ${profilesData.profiles.size()}"
+
+		assert !profilesData.profiles.any {
+			it.id == PROFILE_ID_1
+		}:
+			"Deleted profile still exists"
+
+		assert profilesData.profiles.any {
+			it.id == PROFILE_ID_2
+		}:
+			"Second Household was not found"
+
+		println("AC01 PASSED")
+	}
+
+	// AC02
+
+	@Then("a confirmation dialog should be displayed")
+	def verifyConfirmationDialog() {
+
+		WebUI.waitForAlert(10)
+
+		WebUI.verifyAlertPresent(5)
+
+		// Cancel deletion
+
+		WebUI.dismissAlert()
+
+		def profilesData = WebUI.executeJavaScript(
+			"return JSON.parse(localStorage.getItem('profiles'))",
+			null
+		)
+
+		assert profilesData.profiles.size() == 2:
+			"Profile was deleted without confirmation"
+
+		assert profilesData.profiles.any {
+			it.id == PROFILE_ID_1
+		}:
+			"Profile should remain after cancellation"
+
+		println("AC02 PASSED")
+	}
+
+	// AC03
+
+	@Then("another available household profile should become active")
+	def verifyAnotherProfileIsActive() {
+
+		WebUI.waitForPageLoad(15)
+
+		def profilesData = WebUI.executeJavaScript(
+			"return JSON.parse(localStorage.getItem('profiles'))",
+			null
+		)
+
+		assert profilesData != null:
+			"Profiles data is missing"
+
+		assert profilesData.profiles.size() == 1:
+			"Expected one remaining profile"
+
+		assert profilesData.profiles[0].id == PROFILE_ID_2:
+			"Second Household should remain"
+
+		assert profilesData.activeProfileId == PROFILE_ID_2:
+			"Expected profile-456 to become active, got ${profilesData.activeProfileId}"
+
+		println("AC03 PASSED")
+	}
+
+	// AFTER
+
+	@After
+	void closeBrowserAfterScenario() {
+
+		try {
+			WebUI.closeBrowser()
+		} catch (Exception e) {
+			println("Browser already closed")
 		}
-
-    // WHEN: elimina diretamente o perfil ativo
-    @When("I delete the active household profile")
-    def deleteActiveProfile() {
-
-        WebUI.click(
-            findByCss('.profile-circle')
-        )
-
-        WebUI.waitForElementVisible(
-            findByCss('.btn-delete'),
-            5
-        )
-
-        WebUI.click(
-            findByCss('.btn-delete')
-        )
-    }
-
-    // THEN: verifica se o perfil foi eliminado
-    @Then("the selected household profile should no longer be displayed")
-    def verifyProfileDeleted() {
-
-        def remainingProfiles = WebUI.executeJavaScript(
-            "return JSON.parse(localStorage.getItem('profiles')).profiles",
-            null
-        )
-
-        assert remainingProfiles.size() == 1:
-            'Expected one remaining profile'
-
-        assert remainingProfiles[0].id == PROFILE_ID_2:
-            'Expected Second Household to remain'
-
-        WebUI.closeBrowser()
-    }
-
-    // THEN: verifica se outro perfil ficou ativo
-    @Then("another available household profile should become active")
-    def verifyAnotherProfileIsActive() {
-
-        def activeId = WebUI.executeJavaScript(
-            "return JSON.parse(localStorage.getItem('profiles')).activeProfileId",
-            null
-        )
-
-        assert activeId == PROFILE_ID_2:
-            "Expected ${PROFILE_ID_2} to become active, but got ${activeId}"
-
-        def remainingProfiles = WebUI.executeJavaScript(
-            "return JSON.parse(localStorage.getItem('profiles')).profiles.length",
-            null
-        )
-
-        assert remainingProfiles == 1:
-            'Expected exactly one remaining profile'
-
-        WebUI.closeBrowser()
-    }
+	}
 }
