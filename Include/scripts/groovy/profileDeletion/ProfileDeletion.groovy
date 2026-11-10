@@ -1,4 +1,3 @@
-
 package profileDeletion
 
 import com.kms.katalon.core.testobject.TestObject
@@ -12,6 +11,7 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.After
 
 import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 
 class ProfileDeletion {
 
@@ -54,6 +54,20 @@ class ProfileDeletion {
 		return object
 	}
 
+	// FIX: read localStorage as a String and parse it in Groovy
+
+	def readProfilesData() {
+
+		String raw = WebUI.executeJavaScript(
+			"return localStorage.getItem('profiles')",
+			null
+		)
+
+		assert raw != null : "Profiles data is missing"
+
+		return new JsonSlurper().parseText(raw)
+	}
+
 	// PREPARE PROFILES
 
 	def prepareProfiles(boolean multiple) {
@@ -88,8 +102,9 @@ class ProfileDeletion {
 
 		WebUI.waitForPageLoad(15)
 
+		// FIX: .toString() to avoid GString coercion problems
 		WebUI.executeJavaScript(
-			"localStorage.setItem('profiles', ${JsonOutput.toJson(json)})",
+			"localStorage.setItem('profiles', ${JsonOutput.toJson(json)})".toString(),
 			null
 		)
 
@@ -138,13 +153,11 @@ class ProfileDeletion {
 	@And("one household profile is active")
 	def oneProfileIsActive() {
 
-		def activeId = WebUI.executeJavaScript(
-			"return JSON.parse(localStorage.getItem('profiles')).activeProfileId",
-			null
-		)
+		// FIX: use the helper
+		def profilesData = readProfilesData()
 
-		assert activeId == PROFILE_ID_1:
-			"Expected profile-123 to be active, got ${activeId}"
+		assert profilesData.activeProfileId == PROFILE_ID_1:
+			"Expected profile-123 to be active, got ${profilesData.activeProfileId}"
 	}
 
 	// WHEN
@@ -201,18 +214,14 @@ class ProfileDeletion {
 
 		WebUI.waitForPageLoad(15)
 
+		// FIX: after deleting, the app goes to /profiles, which has
+		// the "New profile" link (a[href="/profiles"] does not exist there)
 		WebUI.waitForElementVisible(
-			findByCss('a[href="/profiles"]'),
+			findByCss('a[href="/profiles/new"]'),
 			15
 		)
 
-		def profilesData = WebUI.executeJavaScript(
-			"return JSON.parse(localStorage.getItem('profiles'))",
-			null
-		)
-
-		assert profilesData != null:
-			"Profiles data is missing"
+		def profilesData = readProfilesData()
 
 		assert profilesData.profiles.size() == 1:
 			"Expected one profile, found ${profilesData.profiles.size()}"
@@ -243,10 +252,7 @@ class ProfileDeletion {
 
 		WebUI.dismissAlert()
 
-		def profilesData = WebUI.executeJavaScript(
-			"return JSON.parse(localStorage.getItem('profiles'))",
-			null
-		)
+		def profilesData = readProfilesData()
 
 		assert profilesData.profiles.size() == 2:
 			"Profile was deleted without confirmation"
@@ -266,13 +272,13 @@ class ProfileDeletion {
 
 		WebUI.waitForPageLoad(15)
 
-		def profilesData = WebUI.executeJavaScript(
-			"return JSON.parse(localStorage.getItem('profiles'))",
-			null
+		// FIX: wait for the redirect to /profiles before reading storage
+		WebUI.waitForElementVisible(
+			findByCss('a[href="/profiles/new"]'),
+			15
 		)
 
-		assert profilesData != null:
-			"Profiles data is missing"
+		def profilesData = readProfilesData()
 
 		assert profilesData.profiles.size() == 1:
 			"Expected one remaining profile"
