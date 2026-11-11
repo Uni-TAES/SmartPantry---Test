@@ -60,24 +60,26 @@ class Common {
         WebUI.openBrowser('')
         WebUI.navigateToUrl('http://localhost:5173')
 
-        WebUI.executeJavaScript('''
-            const profile = {
-                id: crypto.randomUUID(),
-                name: "My Household",
-                servingCount: 4,
-                dietaryLifestyle: "Vegetarian",
-                allergies: ["peanuts", "shellfish"],
-                excludedIngredients: ["mushrooms", "olives"],
-                isDefault: true,
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-            };
-
-            localStorage.setItem("profiles", JSON.stringify({
-                profiles: [profile],
-                activeProfileId: profile.id
-            }));
-        ''', [])
+       WebUI.executeJavaScript('''
+	    const profile = {
+	        id: crypto.randomUUID(),
+	        name: "My Household",
+	        servingCount: 4,
+	        dietaryLifestyle: "Vegetarian",
+	        allergies: ["peanuts", "shellfish"],
+	        noAllergies: false,
+	        excludedIngredients: ["mushrooms", "olives"],
+	        noExcludedIngredients: false,
+	        isDefault: true,
+	        createdAt: new Date().toISOString(),
+	        updatedAt: new Date().toISOString()
+	    };
+	
+	    localStorage.setItem("profiles", JSON.stringify({
+	        profiles: [profile],
+	        activeProfileId: profile.id
+	    }));
+	''', []);
 
         WebUI.refresh()
     }
@@ -91,4 +93,10 @@ class Common {
     def launch_application() {
         WebUI.refresh()
     }
+	
+	@When("I am on the dashboard page")
+	def I_am_on_the_dashboard_page() { 
+		WebUI.navigateToUrl('http://localhost:5173/dashboard')
+	
+	}
 }

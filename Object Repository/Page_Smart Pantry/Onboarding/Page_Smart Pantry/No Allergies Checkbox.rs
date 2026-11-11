@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>h1_Household Profile Setup</name>
+   <name>No Allergies Checkbox</name>
    <tag></tag>
-   <elementGuidId>c9478c82-ba36-4476-aad5-c51e64e3d00c</elementGuidId>
+   <elementGuidId>8f50623d-9529-4981-856d-7591adbf4a84</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>CSS</key>
-         <value>h1</value>
+         <key>XPATH</key>
+         <value>//*[@data-testid='allergies-none']</value>
       </entry>
       <entry>
-         <key>XPATH</key>
-         <value>//h1</value>
+         <key>CSS</key>
+         <value>#noAllergies</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
-   <smartLocatorCollection>
-      <entry>
-         <key>SMART_LOCATOR</key>
-         <value>internal:role=heading[name=&quot;Household Profile Setup&quot;i]</value>
-      </entry>
-   </smartLocatorCollection>
    <smartLocatorEnabled>false</smartLocatorEnabled>
    <useRalativeImagePath>true</useRalativeImagePath>
    <webElementProperties>
@@ -28,47 +22,55 @@
       <matchCondition>equals</matchCondition>
       <name>tag</name>
       <type>Main</type>
-      <value>h1</value>
-      <webElementGuid>ecba1b9a-843f-4e4d-b660-f1e62fa2ff20</webElementGuid>
+      <value>input</value>
+      <webElementGuid>cd834ae7-c54f-4c51-8bf0-de7e95c666d9</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
-      <name>text</name>
+      <name>id</name>
       <type>Main</type>
-      <value>Household Profile Setup</value>
-      <webElementGuid>836b5b66-c07c-4352-b643-115c82a53858</webElementGuid>
+      <value>noAllergies</value>
+      <webElementGuid>49ee4c1b-711b-4ccd-a106-59096edccdd4</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>checkbox</value>
+      <webElementGuid>5a509ceb-8212-42b8-bd9c-8b03c467010d</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>parent</name>
       <type>Main</type>
-      <value>md5.v1-fb3552d99c58948e2bb074c2caec7792</value>
-      <webElementGuid>06bcac7a-ca3c-4262-8a44-a6d76e2ddfcd</webElementGuid>
+      <value>md5.v1-1a9c996543b35f98219c194910dddaf8</value>
+      <webElementGuid>10fb6a4d-d9f3-4e70-91b3-275025272ebb</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//h1</value>
-      <webElementGuid>63c452e9-c757-440a-9ded-d2b3614b7bcb</webElementGuid>
+      <value>//*[@id = 'noAllergies']</value>
+      <webElementGuid>f0a5271f-9c5d-412a-b2a1-c22810ab5aa5</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//h1</value>
-      <webElementGuid>12c87e61-672d-4e35-b2f3-7a33f1b37904</webElementGuid>
+      <value>//*[@id = 'noAllergies']</value>
+      <webElementGuid>9b8f9135-1765-4acc-82c2-df576b4598f6</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//h1[(text() = 'Household Profile Setup' or . = 'Household Profile Setup')]</value>
-      <webElementGuid>9909daf7-7163-4e69-8f60-d09387f8023b</webElementGuid>
+      <value>//input[@id = 'noAllergies' and @type = 'checkbox']</value>
+      <webElementGuid>f7166558-84b7-44ae-9b12-5e0c102eab5f</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

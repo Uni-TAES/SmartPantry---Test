@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>h1_Dashboard</name>
+   <name>Add Ingredient Button</name>
    <tag></tag>
-   <elementGuidId>afc757b7-79cd-40a5-b21d-ac34d9e32ae0</elementGuidId>
+   <elementGuidId>81b9708a-e7ed-48a6-a981-027911d08c4b</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>CSS</key>
-         <value>h1</value>
+         <key>XPATH</key>
+         <value>//*[@data-testid='ingredients-add']</value>
       </entry>
       <entry>
-         <key>XPATH</key>
-         <value>//h1</value>
+         <key>CSS</key>
+         <value>section:nth-child(4) [type=&quot;button&quot;]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
    <smartLocatorCollection>
       <entry>
          <key>SMART_LOCATOR</key>
-         <value>internal:role=heading[name=&quot;Dashboard&quot;i]</value>
+         <value>internal:role=button[name=&quot;Add Ingredient&quot;i]</value>
       </entry>
    </smartLocatorCollection>
    <smartLocatorEnabled>false</smartLocatorEnabled>
@@ -28,47 +28,55 @@
       <matchCondition>equals</matchCondition>
       <name>tag</name>
       <type>Main</type>
-      <value>h1</value>
-      <webElementGuid>ccb744bc-7934-4b3f-9b68-21f3e3521564</webElementGuid>
+      <value>button</value>
+      <webElementGuid>19f45341-2d8e-4ccd-b844-e6abe76a603f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>button</value>
+      <webElementGuid>c8c0319f-a49f-45d1-99cf-20b68bdac446</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>text</name>
       <type>Main</type>
-      <value>Dashboard</value>
-      <webElementGuid>309b831e-e5b9-4f28-9d44-637f4e322bce</webElementGuid>
+      <value>Add Ingredient</value>
+      <webElementGuid>02df9b1f-041c-4e9e-a913-ba7fc52de8df</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>parent</name>
       <type>Main</type>
-      <value>md5.v1-fb3552d99c58948e2bb074c2caec7792</value>
-      <webElementGuid>3e4a9fe2-8d75-4619-a06f-a2929d0ad9c8</webElementGuid>
+      <value>md5.v1-e0b3430f357f3323909344e73055dad4</value>
+      <webElementGuid>8d9e31d2-e780-4eaa-9690-0eb4b68a1edd</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//h1</value>
-      <webElementGuid>fec6c6e4-dff9-4af9-86e6-e5cd41328d79</webElementGuid>
+      <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
+      <webElementGuid>ea5a4c9f-621c-4650-b5c9-a0ecef139c11</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//h1</value>
-      <webElementGuid>841f3081-e4d1-42b7-ac7f-dd01fb3643e2</webElementGuid>
+      <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
+      <webElementGuid>b299f3dd-eec6-44ec-b7cc-73da1627b32f</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//h1[(text() = 'Dashboard' or . = 'Dashboard')]</value>
-      <webElementGuid>3955a005-33df-4806-9f35-88bda1f7c3a4</webElementGuid>
+      <value>//button[@type = 'button' and (text() = 'Add Ingredient' or . = 'Add Ingredient')]</value>
+      <webElementGuid>c899bdd2-b480-4264-82e4-1f537d7b4abf</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
