@@ -49,7 +49,7 @@ class Common {
 	@Given("I am a new user")
     def I_am_a_new_user() {
         WebUI.openBrowser('')
-        WebUI.navigateToUrl('http://localhost:5173')
+        WebUI.navigateToUrl('https://localhost:5173')
 
         WebUI.executeJavaScript('localStorage.clear();', [])
         WebUI.refresh()
@@ -58,7 +58,7 @@ class Common {
 	@Given("I am a returning user")
     def I_am_a_returning_user() {
         WebUI.openBrowser('')
-        WebUI.navigateToUrl('http://localhost:5173')
+        WebUI.navigateToUrl('https://localhost:5173')
 
        WebUI.executeJavaScript('''
 	    const profile = {
@@ -96,7 +96,7 @@ class Common {
 	
 	@When("I am on the dashboard page")
 	def I_am_on_the_dashboard_page() { 
-		WebUI.navigateToUrl('http://localhost:5173/dashboard')
+		WebUI.navigateToUrl('https://localhost:5173/dashboard')
 	
 	}
 }
