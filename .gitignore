@@ -7,7 +7,7 @@ Reports
 *.log
 
 Libs
-
+.DS_Store
 output
 
 !output/.gitkeep
