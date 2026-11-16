@@ -121,4 +121,32 @@ class BarcodeSteps {
 	    WebUI.waitForElementVisible(productBrand, 10)
 	    WebUI.verifyElementText(productBrand, product)
 	}
+	
+	@Then('no product confirmation should be displayed')
+	def verifyNoProductConfirmation() {
+		WebUI.verifyElementNotPresent(
+			byTestId('product-confirmation'),
+			5
+		)
+	}
+	
+	@When('I confirm the scanned product')
+	def confirmScannedProduct() {
+		WebUI.waitForElementClickable(
+			byTestId('confirm-product'),
+			10
+		)
+
+		WebUI.click(byTestId('confirm-product'))
+	}
+	
+	
+	@Then('the product not found message should be displayed')
+	def verifyProductNotFound() {
+		WebUI.verifyElementVisible(
+			byTestId('product-not-found')
+		)
+	}
+	
+	
 }
