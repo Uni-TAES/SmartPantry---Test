@@ -23,20 +23,19 @@ class PantryRemoval {
 		object.addProperty('xpath', ConditionType.EQUALS, xpath)
 		return object
 	}
-
-	private TestObject productItem(String name) {
-		return byXpath('product item ' + name,
-			"//li[.//strong[normalize-space()='" + name + "']]")
+	
+	private TestObject byTestId(String id) {
+		return byXpath('testid ' + id, "//*[@data-testid='" + id + "']")
 	}
-
-	private TestObject removeButton(String name) {
-		return byXpath('remove button ' + name,
-			"//li[.//strong[normalize-space()='" + name + "']]//button[normalize-space()='Remove']")
+	
+	private TestObject productCard(String name) {
+		return byXpath('product card ' + name,
+			"//*[@role='button' and @aria-label='View details for " + name + "']")
 	}
-
-	private TestObject dialogProduct(String name) {
-		return byXpath('dialog product ' + name,
-			"//div[@role='dialog']//strong[normalize-space()='" + name + "']")
+	
+	private TestObject confirmationProduct(String name) {
+		return byXpath('confirmation product ' + name,
+			"//*[@data-testid='remove-confirm-product' and normalize-space()='" + name + "']")
 	}
 
 	@Given('I have the pantry products {string} and {string}')
@@ -59,37 +58,43 @@ class PantryRemoval {
 			[]
 		)
 
-		WebUI.navigateToUrl("${BASE_URL}/dashboard")
+		WebUI.navigateToUrl("${BASE_URL}/pantry")
 	}
 
 	@When('I request the removal of the product {string}')
 	def requestRemoval(String name) {
-		WebUI.click(removeButton(name))
+		WebUI.waitForElementClickable(productCard(name), 10)
+		WebUI.click(productCard(name))
+	
+		WebUI.waitForElementClickable(byTestId('remove-product'), 10)
+		WebUI.click(byTestId('remove-product'))
 	}
-
+	
 	@When('I confirm the removal')
 	def confirmRemoval() {
-		WebUI.click(findTestObject(OR_PATH + 'button_Confirm removal'))
+		WebUI.waitForElementClickable(byTestId('remove-confirm-confirm'), 10)
+		WebUI.click(byTestId('remove-confirm-confirm'))
 	}
-
+	
 	@When('I cancel the removal')
 	def cancelRemoval() {
-		WebUI.click(findTestObject(OR_PATH + 'button_Cancel removal'))
+		WebUI.waitForElementClickable(byTestId('remove-confirm-cancel'), 10)
+		WebUI.click(byTestId('remove-confirm-cancel'))
 	}
-
+	
 	@Then('I should see the removal confirmation for {string}')
 	def verifyConfirmation(String name) {
-		WebUI.verifyElementVisible(findTestObject(OR_PATH + 'div_Remove confirmation dialog'))
-		WebUI.verifyElementPresent(dialogProduct(name), 5)
+		WebUI.verifyElementVisible(byTestId('remove-confirm-dialog'))
+		WebUI.verifyElementPresent(confirmationProduct(name), 5)
 	}
-
+	
 	@Then('the product {string} should be in the pantry list')
 	def verifyInList(String name) {
-		WebUI.verifyElementPresent(productItem(name), 5)
+		WebUI.verifyElementPresent(productCard(name), 5)
 	}
-
+	
 	@Then('the product {string} should not be in the pantry list')
 	def verifyNotInList(String name) {
-		WebUI.verifyElementNotPresent(productItem(name), 5)
+		WebUI.verifyElementNotPresent(productCard(name), 5)
 	}
 }
