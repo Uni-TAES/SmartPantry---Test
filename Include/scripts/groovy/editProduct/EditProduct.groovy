@@ -1,5 +1,6 @@
 package editProduct
 
+import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.testobject.ConditionType
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
@@ -21,44 +22,43 @@ class EditProduct {
 	static final String PRODUCT_ID = 'product-123'
 	static final String PRODUCT_NAME = 'Milk'
 
-	// SELECTORS (no data-testid needed)
+	// SELECTORS
+	// Each one accepts the data-testid OR an attribute/text that already exists in the app.
 
 	TestObject byXpath(String xpath) {
 
 		TestObject object = new TestObject()
 
-		object.addProperty(
-			'xpath',
-			ConditionType.EQUALS,
-			xpath
-		)
+		object.addProperty('xpath', ConditionType.EQUALS, xpath)
 
 		return object
 	}
 
 	TestObject productCard() {
-		// the card that contains the product name, inside the products list
-		return byXpath("(//*[normalize-space(text())='${PRODUCT_NAME}'])[1]".toString())
+		return byXpath("//*[@data-testid='product-card'] | //*[@aria-label='View details for ${PRODUCT_NAME}']".toString())
 	}
 
 	TestObject dialog() {
-		return byXpath("//*[@role='dialog']")
+		return byXpath("//*[@data-testid='product-details-dialog'] | //*[@role='dialog']")
 	}
 
 	TestObject editButton() {
-		return byXpath("//*[@role='dialog']//button[normalize-space()='Edit product']")
+		return byXpath("//*[@data-testid='edit-product-button'] | //button[normalize-space()='Edit product']")
 	}
 
 	TestObject nameInput() {
-		// first text input of the open dialog (the product name)
-		return byXpath("(//*[@role='dialog']//input)[1]")
+		return byXpath("//*[@data-testid='product-name-input'] | //input[@id='product-name']")
 	}
 
 	TestObject saveButton() {
-		return byXpath("//*[@role='dialog']//button[@type='submit']")
+		return byXpath("//*[@data-testid='save-product-button'] | //button[normalize-space()='Save changes']")
 	}
 
-	// READ PANTRY FROM localStorage
+	TestObject formError() {
+		return byXpath("//*[@data-testid='product-form-error'] | //*[@role='dialog']//*[@role='alert']")
+	}
+
+	// HELPERS
 
 	def readPantry() {
 
@@ -67,9 +67,30 @@ class EditProduct {
 			null
 		)
 
-		assert raw != null : "Pantry data is missing"
+		assert raw != null : "Pantry data is missing in localStorage"
 
 		return new JsonSlurper().parseText(raw)
+	}
+
+	// Prints what the browser really shows, to explain failures quickly
+	def diagnose(String label) {
+
+		println("---- DIAGNOSE (${label}) ----")
+		println("URL: " + WebUI.getUrl())
+
+		def keys = WebUI.executeJavaScript(
+			"return JSON.stringify(Object.keys(localStorage))",
+			null
+		)
+		println("localStorage keys: " + keys)
+
+		def testIds = WebUI.executeJavaScript(
+			"return JSON.stringify(Array.from(document.querySelectorAll('[data-testid]')).map(e => e.getAttribute('data-testid')))",
+			null
+		)
+		println("data-testid on page: " + testIds)
+
+		WebUI.takeScreenshot()
 	}
 
 	// GIVEN
@@ -95,6 +116,8 @@ class EditProduct {
 				dietaryLifestyle: 'None',
 				allergies: ['Peanuts'],
 				excludedIngredients: ['Mushrooms'],
+				noAllergies: false,
+				noExcludedIngredients: false,
 				isDefault: true,
 				createdAt: now,
 				updatedAt: now
@@ -128,7 +151,10 @@ class EditProduct {
 
 		WebUI.waitForPageLoad(15)
 
-		WebUI.waitForElementVisible(productCard(), 15)
+		diagnose("after loading /pantry")
+
+		// Fails here, with a clear message, if the card is not on the page
+		WebUI.waitForElementVisible(productCard(), 15, FailureHandling.STOP_ON_FAILURE)
 	}
 
 	// WHEN
@@ -136,30 +162,27 @@ class EditProduct {
 	@When("I open the product details")
 	def openProductDetails() {
 
-		WebUI.waitForElementClickable(productCard(), 15)
+		WebUI.waitForElementClickable(productCard(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.click(productCard())
 
-		WebUI.waitForElementVisible(dialog(), 10)
+		WebUI.waitForElementVisible(dialog(), 10, FailureHandling.STOP_ON_FAILURE)
 	}
 
 	@And("I click on the edit product button")
 	def clickEditProduct() {
 
-		WebUI.waitForElementVisible(editButton(), 10)
-
-		WebUI.waitForElementClickable(editButton(), 10)
+		WebUI.waitForElementClickable(editButton(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.click(editButton())
 
-		// the details dialog is replaced by the edit form
-		WebUI.waitForElementVisible(nameInput(), 10)
+		WebUI.waitForElementVisible(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
 	}
 
 	@And("I change the product name to {string}")
 	def changeProductName(String name) {
 
-		WebUI.waitForElementVisible(nameInput(), 10)
+		WebUI.waitForElementVisible(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.clearText(nameInput())
 
@@ -169,7 +192,7 @@ class EditProduct {
 	@And("I clear the product name")
 	def clearProductName() {
 
-		WebUI.waitForElementVisible(nameInput(), 10)
+		WebUI.waitForElementVisible(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.clearText(nameInput())
 	}
@@ -177,7 +200,7 @@ class EditProduct {
 	@And("I save the product")
 	def saveProduct() {
 
-		WebUI.waitForElementClickable(saveButton(), 10)
+		WebUI.waitForElementClickable(saveButton(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.click(saveButton())
 	}
@@ -200,7 +223,20 @@ class EditProduct {
 	@Then("the product list should show {string}")
 	def verifyListShows(String name) {
 
-		WebUI.waitForElementNotPresent(nameInput(), 10)
+		// After saving, the dialog goes back to the details view
+		WebUI.waitForElementNotPresent(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
+
+		// The pantry store persists asynchronously, so wait for it
+		String stored = null
+
+		for (int i = 0; i < 10; i++) {
+
+			stored = readPantry().products[0].name
+
+			if (stored == name) break
+
+			WebUI.delay(1)
+		}
 
 		def pantry = readPantry()
 
@@ -210,8 +246,8 @@ class EditProduct {
 		assert pantry.products[0].id == PRODUCT_ID:
 			"Product id should not change"
 
-		assert pantry.products[0].name == name:
-			"Expected '${name}', got '${pantry.products[0].name}'"
+		assert stored == name:
+			"Expected '${name}', got '${stored}'"
 
 		println("AC02 PASSED")
 	}
@@ -219,18 +255,18 @@ class EditProduct {
 	// AC03
 
 	@Then("the product should not be changed")
-    def verifyProductNotChanged() {
+	def verifyProductNotChanged() {
 
-        // the form stays open and shows the validation error
-        WebUI.waitForElementVisible(byXpath("//*[@role='dialog']//*[@role='alert']"), 5)
+		// The form stays open and shows the validation error
+		WebUI.waitForElementVisible(formError(), 5, FailureHandling.STOP_ON_FAILURE)
 
-        def pantry = readPantry()
+		def pantry = readPantry()
 
-        assert pantry.products[0].name == PRODUCT_NAME:
-            "Product was changed with an empty name"
+		assert pantry.products[0].name == PRODUCT_NAME:
+			"Product was changed with an empty name"
 
-        println("AC03 PASSED")
-    }
+		println("AC03 PASSED")
+	}
 
 	// AFTER
 
