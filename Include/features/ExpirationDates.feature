@@ -1,3 +1,4 @@
+# Passed (Nov 20)
 @US30
 Feature: Track pantry expiration dates
   Products keep their selected calendar date and show consistent expiration warnings.

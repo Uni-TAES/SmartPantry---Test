@@ -4,4 +4,11 @@
    <name>SmartPantry</name>
    <tag></tag>
    <defaultProfile>false</defaultProfile>
+   <GlobalVariableEntity>
+      <description>Smart Pantry - URL</description>
+      <initValue>'https://localhost:5173'</initValue>
+      <name>G_APP_URL</name>
+      <protected>false</protected>
+      <valueType>STRING</valueType>
+   </GlobalVariableEntity>
 </GlobalVariableEntities>
