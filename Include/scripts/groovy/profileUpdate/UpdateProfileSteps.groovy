@@ -10,9 +10,9 @@ import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.openqa.selenium.Keys
-
+import internal.GlobalVariable
 class UpdateProfileSteps {
-    private final String baseUrl = (System.getProperty('smartpantry.baseUrl') ?: 'http://localhost:5173').replaceAll('/+$', '')
+    private final String baseUrl = GlobalVariable.G_APP_URL
     private final String profileId = 'us03-household-1'
     private Map originalState
     private boolean browserOpened = false

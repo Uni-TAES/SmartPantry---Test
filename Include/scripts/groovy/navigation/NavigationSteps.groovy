@@ -9,9 +9,10 @@ import io.cucumber.java.After
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
+import internal.GlobalVariable
 
 class NavigationSteps {
-    private final String baseUrl = (System.getProperty('smartpantry.baseUrl') ?: 'http://localhost:5173').replaceAll('/+$', '')
+    private final String baseUrl = GlobalVariable.G_APP_URL
     private String layout
     private boolean browserOpened = false
     private Map originalState

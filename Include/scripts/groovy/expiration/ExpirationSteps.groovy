@@ -13,9 +13,10 @@ import org.openqa.selenium.WebElement
 import org.openqa.selenium.support.ui.ExpectedConditions
 import org.openqa.selenium.support.ui.WebDriverWait
 import java.time.Duration
+import internal.GlobalVariable
 
 class ExpirationSteps {
-    private static final String BASE_URL = System.getProperty('smartpantry.baseUrl', 'http://localhost:5173').replaceAll('/+$', '')
+    private static final String BASE_URL = GlobalVariable.G_APP_URL
     private static final int TIMEOUT = 8
     private boolean browserOpened = false
     private Map<String, String> dates
