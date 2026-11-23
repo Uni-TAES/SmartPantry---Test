@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>input_e.g. Holidays</name>
+   <name>No Excluded Ingredients Checkbox</name>
    <tag></tag>
-   <elementGuidId>f8a0e458-cc14-4e28-b4f4-4863e23a9d1d</elementGuidId>
+   <elementGuidId>c6c51ff2-4173-49ed-a6d1-890c2567a7bb</elementGuidId>
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@id = 'householdName']</value>
+         <value>//*[@data-testid='ingredients-none']</value>
       </entry>
       <entry>
          <key>CSS</key>
-         <value>#householdName</value>
+         <value>#noAllergies</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -23,62 +23,54 @@
       <name>tag</name>
       <type>Main</type>
       <value>input</value>
-      <webElementGuid>cfb4a49f-3626-4163-a27d-5fa8f3dfc924</webElementGuid>
+      <webElementGuid>4aae968b-9261-4b39-ba08-0db3c450b7c9</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>id</name>
       <type>Main</type>
-      <value>householdName</value>
-      <webElementGuid>9d1c1d16-0967-4be4-ae15-cb373534e639</webElementGuid>
+      <value>noAllergies</value>
+      <webElementGuid>3888e030-d1be-4d7b-aad1-651232eec45d</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>type</name>
       <type>Main</type>
-      <value>text</value>
-      <webElementGuid>e0fde9c0-974d-42d1-954d-38be702c5388</webElementGuid>
-   </webElementProperties>
-   <webElementProperties>
-      <isSelected>true</isSelected>
-      <matchCondition>equals</matchCondition>
-      <name>placeholder</name>
-      <type>Main</type>
-      <value>e.g. Holidays</value>
-      <webElementGuid>d18a7d3d-d5bc-4c53-9135-bfd62cb78ebf</webElementGuid>
+      <value>checkbox</value>
+      <webElementGuid>9c121c4e-d0c7-4e6f-b342-bac3b27d43b4</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>parent</name>
       <type>Main</type>
-      <value>md5.v1-b14733b940f0a8d2baf77e55c5567fc2</value>
-      <webElementGuid>8be06ed7-7964-4709-92f6-5ab2bd6a4c5c</webElementGuid>
+      <value>md5.v1-1a9c996543b35f98219c194910dddaf8</value>
+      <webElementGuid>37594213-aeba-48b1-a460-542384e440ae</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@id = 'householdName']</value>
-      <webElementGuid>fa30ae34-b8b8-4675-a97f-065e2744f28f</webElementGuid>
+      <value>//*[@id = 'noAllergies']</value>
+      <webElementGuid>384f7bc6-7f3f-40ee-a752-1b70e2e7de12</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@id = 'householdName']</value>
-      <webElementGuid>606e3ae3-0d8e-4c88-8430-75a482ac1ae0</webElementGuid>
+      <value>//*[@id = 'noAllergies']</value>
+      <webElementGuid>34893afc-1eee-44f9-9c86-de801d269945</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//input[@id = 'householdName' and @type = 'text' and @placeholder = 'e.g. Holidays']</value>
-      <webElementGuid>b1143ad9-2de2-453f-a25e-c3416c255297</webElementGuid>
+      <value>//input[@id = 'noAllergies' and @type = 'checkbox']</value>
+      <webElementGuid>10a5f436-5eb7-4b92-9070-af9177086d66</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

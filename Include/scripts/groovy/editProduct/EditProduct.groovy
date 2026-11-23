@@ -4,6 +4,7 @@ import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.testobject.ConditionType
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+import internal.GlobalVariable
 
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.When
@@ -16,7 +17,8 @@ import groovy.json.JsonSlurper
 
 class EditProduct {
 
-	static final String BASE_URL = 'http://localhost:5173'
+	static final String BASE_URL = GlobalVariable.G_APP_URL
+
 
 	static final String PROFILE_ID = 'profile-123'
 	static final String PRODUCT_ID = 'product-123'
