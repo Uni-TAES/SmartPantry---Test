@@ -6,12 +6,12 @@
    <UUID>f1746569-d3c4-46a8-939f-61dd31535053</UUID>
    <createdEdition>ENTERPRISE</createdEdition>
    <createdVersion>11.0.0</createdVersion>
-   <freeLicense>true</freeLicense>
+   <freeLicense>false</freeLicense>
    <migratedVersion>5.9.0</migratedVersion>
    <modifiedEdition>ENTERPRISE</modifiedEdition>
    <modifiedVersion>11.0.0</modifiedVersion>
    <pageLoadTimeout>0</pageLoadTimeout>
-   <projectFileLocation>C:\Users\user\Documents\Cris\IPL\3º Ano - EI\TAES\Projeto\TAES-Projeto-Testes\TAES-Projeto-Testes.prj</projectFileLocation>
+   <projectFileLocation>C:\Users\danie\OneDrive\Documentos\ProjetoTaes\SmartPantry---Test\TAES-Projeto-Testes.prj</projectFileLocation>
    <sourceContent>
       <sourceFolderList>
          <sourceFolderConfiguration>
