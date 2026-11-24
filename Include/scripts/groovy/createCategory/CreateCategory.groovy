@@ -14,9 +14,11 @@ import io.cucumber.java.After
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
+import internal.GlobalVariable
+
 class CreateCategory {
 
-	static final String BASE_URL = 'http://localhost:5173'
+	static final String BASE_URL = GlobalVariable.G_APP_URL
 
 	static final String PROFILE_ID = 'profile-123'
 
@@ -381,9 +383,9 @@ class CreateCategory {
 		println("AC04/AC05 PASSED")
 	}
 
-	// AFTER
+	// AFTER (only runs for scenarios tagged @US19)
 
-	@After
+	@After('@US19')
 	void closeBrowserAfterScenario() {
 
 		try {
