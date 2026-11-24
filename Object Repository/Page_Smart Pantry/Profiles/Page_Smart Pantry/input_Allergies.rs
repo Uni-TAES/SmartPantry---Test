@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>input_I have no food allergies</name>
+   <name>input_Allergies</name>
    <tag></tag>
-   <elementGuidId>8f50623d-9529-4981-856d-7591adbf4a84</elementGuidId>
+   <elementGuidId>ae531eee-95b8-4ebf-9c79-b2922beabe56</elementGuidId>
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@id = 'noAllergies']</value>
+         <value>//*[@id = 'allergies']</value>
       </entry>
       <entry>
          <key>CSS</key>
-         <value>#noAllergies</value>
+         <value>#allergies</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -23,54 +23,62 @@
       <name>tag</name>
       <type>Main</type>
       <value>input</value>
-      <webElementGuid>97517400-4d42-4887-a354-7d117b20861b</webElementGuid>
+      <webElementGuid>a812ed1f-6ef2-400e-a73c-bb9659389db8</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>id</name>
       <type>Main</type>
-      <value>noAllergies</value>
-      <webElementGuid>6f5ab985-9bcf-412b-96b0-5fa61991dadc</webElementGuid>
+      <value>allergies</value>
+      <webElementGuid>16ae2908-cc23-40dc-8769-c5dcaf4317fa</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>type</name>
       <type>Main</type>
-      <value>checkbox</value>
-      <webElementGuid>62fad948-5833-49a8-8483-8961f60bd531</webElementGuid>
+      <value>text</value>
+      <webElementGuid>db8b0d5a-6ca5-42fa-82c9-eb8c2000589c</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>aria-describedby</name>
+      <type>Main</type>
+      <value>allergies-help</value>
+      <webElementGuid>1c0f6a4f-166c-4ec3-9d45-94a491a593bf</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>parent</name>
       <type>Main</type>
-      <value>md5.v1-1a9c996543b35f98219c194910dddaf8</value>
-      <webElementGuid>c5a60b94-6e4e-400b-ae3d-6f90817ce6e2</webElementGuid>
+      <value>md5.v1-cfe108223d974f7a93c7abc8a2fe361a</value>
+      <webElementGuid>83368134-862e-4f7f-8b9c-6b5413d4c350</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[@id = 'noAllergies']</value>
-      <webElementGuid>c19cc2e8-3c5f-4b53-9374-ba838e267547</webElementGuid>
+      <value>//*[@id = 'allergies']</value>
+      <webElementGuid>13f631d4-950c-4a4d-87da-fd21f7f2eba4</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[@id = 'noAllergies']</value>
-      <webElementGuid>eec0207a-210a-43a4-a4ce-9dfe49c2d3cf</webElementGuid>
+      <value>//*[@id = 'allergies']</value>
+      <webElementGuid>7f9b6186-3329-4a69-992a-b8a8d80860a7</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//input[@id = 'noAllergies' and @type = 'checkbox']</value>
-      <webElementGuid>b74fa41e-cbf6-44ba-a48a-ea2b438931c8</webElementGuid>
+      <value>//input[@id = 'allergies' and @type = 'text']</value>
+      <webElementGuid>fe00c131-5d89-4bac-b92f-fa368be88a34</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

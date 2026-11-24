@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Run the US03 household profile editing BDD scenarios.</description>
+   <name>Run Update Profile</name>
+   <tag>US03</tag>
+   <comment></comment>
+   <testCaseGuid>8bccd623-a1d1-47cd-a566-f982da6ef6f3</testCaseGuid>
+</TestCaseEntity>

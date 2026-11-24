@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Two focused US30 scenarios: expiration indicators/alerts and date creation/editing/persistence.</description>
+   <name>Run Expiration Dates</name>
+   <tag>US30</tag>
+   <comment></comment>
+   <testCaseGuid>e22a4765-e5ca-4f97-9f37-e76824ce93fd</testCaseGuid>
+</TestCaseEntity>

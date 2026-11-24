@@ -10,12 +10,12 @@ import io.cucumber.java.en.When
 import io.cucumber.java.en.And
 import io.cucumber.java.en.Then
 import io.cucumber.java.After
-
+import internal.GlobalVariable
 import groovy.json.JsonOutput
 
 class ProfileDeletion {
 
-	static final String BASE_URL = 'http://localhost:5173'
+	static final String BASE_URL = GlobalVariable.G_APP_URL
 
 	static final String PROFILE_ID_1 = 'profile-123'
 	static final String PROFILE_ID_2 = 'profile-456'

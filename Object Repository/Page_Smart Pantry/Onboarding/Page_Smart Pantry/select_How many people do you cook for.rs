@@ -6,12 +6,12 @@
    <elementGuidId>3fe860c0-0bf0-48ca-929b-a88e91cb4937</elementGuidId>
    <selectorCollection>
       <entry>
-         <key>CSS</key>
-         <value>#servingCount</value>
+         <key>XPATH</key>
+         <value>	</value>
       </entry>
       <entry>
-         <key>XPATH</key>
-         <value>//*[@id = 'servingCount']</value>
+         <key>CSS</key>
+         <value>#servingCount</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
@@ -29,7 +29,7 @@
       <name>tag</name>
       <type>Main</type>
       <value>select</value>
-      <webElementGuid>f5df989d-9e2a-4f85-9a13-67ef5d6fb12a</webElementGuid>
+      <webElementGuid>764f32e3-1443-4471-bc56-0c79e6a286a5</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
@@ -37,7 +37,7 @@
       <name>id</name>
       <type>Main</type>
       <value>servingCount</value>
-      <webElementGuid>74439aa4-aca5-4ce7-82d8-53542d52363a</webElementGuid>
+      <webElementGuid>fa1501a2-a145-4dc8-8b20-0ac7dd79811a</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
@@ -45,7 +45,7 @@
       <name>text</name>
       <type>Main</type>
       <value>1246</value>
-      <webElementGuid>8874a025-3534-4e0c-9053-7c86410d1f87</webElementGuid>
+      <webElementGuid>88b67832-c2d2-4990-80b6-c14d91326baa</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -53,7 +53,7 @@
       <name>parent</name>
       <type>Main</type>
       <value>md5.v1-f3274810548e663ee6b60cfdbd8c2ab2</value>
-      <webElementGuid>8d0e273f-9d6b-4bd2-bcc6-aec8b754d503</webElementGuid>
+      <webElementGuid>6f348f1b-b045-4230-869d-73594fcbf88f</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
@@ -61,7 +61,7 @@
       <name>xpath</name>
       <type>Main</type>
       <value>//*[@id = 'servingCount']</value>
-      <webElementGuid>42f28e1d-4c14-4f0b-92fe-9e3cd148416c</webElementGuid>
+      <webElementGuid>acd13f1b-3d97-42f8-a296-5028a289f95a</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
@@ -69,7 +69,7 @@
       <name>xpath:attributes</name>
       <type>Main</type>
       <value>//*[@id = 'servingCount']</value>
-      <webElementGuid>85cc3e28-480c-4b81-a3ca-cfa150552a9d</webElementGuid>
+      <webElementGuid>6a65d752-312b-47fb-9194-6d39e9a41abb</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
@@ -77,6 +77,6 @@
       <name>xpath:customAttributes</name>
       <type>Main</type>
       <value>//select[@id = 'servingCount' and (text() = '1246' or . = '1246')]</value>
-      <webElementGuid>85a6d2d3-5916-4c56-bffc-3f8d04bea51a</webElementGuid>
+      <webElementGuid>95e6a542-f0cb-4d61-9350-ea4e7bb3bf94</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>
