@@ -1,26 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>button_Add Ingredient</name>
+   <name>Profile Name</name>
    <tag></tag>
-   <elementGuidId>81b9708a-e7ed-48a6-a981-027911d08c4b</elementGuidId>
+   <elementGuidId>f8a0e458-cc14-4e28-b4f4-4863e23a9d1d</elementGuidId>
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[(name() = 'section') and (position() = 5)]//*[@type = 'button']</value>
+         <value>//*[@id='household-name' and @data-testid='profile_name_input']</value>
       </entry>
       <entry>
          <key>CSS</key>
-         <value>section:nth-child(4) [type=&quot;button&quot;]</value>
+         <value>#householdName</value>
+      </entry>
+      <entry>
+         <key>BASIC</key>
+         <value>//*[@id = 'householdName' and @type = 'text' and @placeholder = 'e.g. Holidays']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
-   <smartLocatorCollection>
-      <entry>
-         <key>SMART_LOCATOR</key>
-         <value>internal:role=button[name=&quot;Add Ingredient&quot;i]</value>
-      </entry>
-   </smartLocatorCollection>
    <smartLocatorEnabled>false</smartLocatorEnabled>
    <useRalativeImagePath>true</useRalativeImagePath>
    <webElementProperties>
@@ -28,55 +26,63 @@
       <matchCondition>equals</matchCondition>
       <name>tag</name>
       <type>Main</type>
-      <value>button</value>
-      <webElementGuid>fbec4131-b80f-4697-97ac-e4c7bc19e16c</webElementGuid>
+      <value>input</value>
+      <webElementGuid>5302d29f-155d-440f-909e-622f132f638f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>householdName</value>
+      <webElementGuid>a5c2d952-1bd6-4bda-8c17-32f09a09125d</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>type</name>
       <type>Main</type>
-      <value>button</value>
-      <webElementGuid>44f67ed0-0480-49d0-b9ad-f41ed8d0650f</webElementGuid>
+      <value>text</value>
+      <webElementGuid>96a56877-3f0a-4c6f-80e6-207aa56cca0c</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
-      <name>text</name>
+      <name>placeholder</name>
       <type>Main</type>
-      <value>Add Ingredient</value>
-      <webElementGuid>26d11b01-48a9-41f4-82fa-ffb504e608cc</webElementGuid>
+      <value>e.g. Holidays</value>
+      <webElementGuid>85cac543-4179-41ca-b81f-b2304ebf6939</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>parent</name>
       <type>Main</type>
-      <value>md5.v1-e0b3430f357f3323909344e73055dad4</value>
-      <webElementGuid>ee9d645c-1500-48e8-ba7e-46e5fd924ab2</webElementGuid>
+      <value>md5.v1-b14733b940f0a8d2baf77e55c5567fc2</value>
+      <webElementGuid>b00b2998-b746-401a-b143-442d503eb5ba</webElementGuid>
    </webElementProperties>
    <webElementProperties>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath</name>
       <type>Main</type>
-      <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
-      <webElementGuid>a81c642e-69e0-4953-b3f2-d058a9ea4190</webElementGuid>
+      <value>//*[@id = 'householdName']</value>
+      <webElementGuid>c1c68e33-ff2c-4e2d-91f1-bf4ec4b43618</webElementGuid>
    </webElementProperties>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:attributes</name>
       <type>Main</type>
-      <value>//*[(name() = 'section') and (position() = 4)]//*[@type = 'button']</value>
-      <webElementGuid>7d05c179-0176-40ae-aab3-d6c6f491a6ce</webElementGuid>
+      <value>//*[@id = 'householdName']</value>
+      <webElementGuid>adf9a911-89e1-4968-b9de-8832c87d7d7c</webElementGuid>
    </webElementXpaths>
    <webElementXpaths>
       <isSelected>false</isSelected>
       <matchCondition>equals</matchCondition>
       <name>xpath:customAttributes</name>
       <type>Main</type>
-      <value>//button[@type = 'button' and (text() = 'Add Ingredient' or . = 'Add Ingredient')]</value>
-      <webElementGuid>070e1cbe-8b5f-4a79-871a-01b01d893c17</webElementGuid>
+      <value>//input[@id = 'householdName' and @type = 'text' and @placeholder = 'e.g. Holidays']</value>
+      <webElementGuid>e723a192-2f3c-4a6f-99e9-97bc23a55876</webElementGuid>
    </webElementXpaths>
 </WebElementEntity>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>input_Set as active profile</name>
+   <tag></tag>
+   <elementGuidId>ee3a2d91-4b64-485d-8e6b-3785c649fa15</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@id = 'setAsActive']</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>#setAsActive</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>d27841bf-a472-49a2-a179-48df7a97a737</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>setAsActive</value>
+      <webElementGuid>4374bcf3-711d-4d03-abed-38aa1f8ca381</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>type</name>
+      <type>Main</type>
+      <value>checkbox</value>
+      <webElementGuid>327e2791-bd6d-4572-85c2-97321d5de508</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-47c0e55b0d5028a7c5bdeccb1093cb61</value>
+      <webElementGuid>83b1f068-ef08-4804-ba88-fbfc4b4ddb34</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@id = 'setAsActive']</value>
+      <webElementGuid>00d7718a-94f5-44e1-81ea-d9e704fbef06</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@id = 'setAsActive']</value>
+      <webElementGuid>02ffb2bc-7042-42f4-8dfb-fb2203aa103a</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//input[@id = 'setAsActive' and @type = 'checkbox']</value>
+      <webElementGuid>7d7356e7-62ff-43db-a525-8124e32bf34c</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>
