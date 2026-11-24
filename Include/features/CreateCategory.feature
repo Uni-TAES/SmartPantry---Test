@@ -9,9 +9,9 @@ Feature: Create a category in the product form
 
   @AC01
   Scenario: Category creation is available inside the edit product modal
-    Given I am a user with a product in the pantry
-    When I open the product details
-    And I click on the edit product button
+    Given I am a user with a seeded product in the pantry
+    When I open the details of the seeded product
+    And I open the edit form of the product
     Then I should see the option to create a category
 
   @AC02

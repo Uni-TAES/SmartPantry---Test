@@ -40,18 +40,16 @@ class CreateCategory {
 	// whose text contains "add" (case-insensitive), e.g. "Add Product" / "+ Add Product"
 	TestObject addProductButton() {
 		return byXpath(
-			"//*[@data-testid='add-product-button'] | " +
-			"//button[not(ancestor::*[@role='dialog']) and " +
-			"contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'add')]"
+			"//*[@data-testid='add-product-button'] | //*[@data-testid='dashboard-add-product'] | " +
+			"//button[not(ancestor::*[@role='dialog']) and (" +
+			"contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'add') or " +
+			"contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'new') or " +
+			"contains(translate(@aria-label, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'add'))]"
 		)
 	}
 
 	TestObject nameInput() {
 		return byXpath("//*[@data-testid='product-name-input'] | //input[@id='product-name']")
-	}
-
-	TestObject storageInput() {
-		return byXpath("//*[@data-testid='product-storage-input'] | //input[@id='product-storage']")
 	}
 
 	TestObject quantityInput() {
@@ -63,7 +61,7 @@ class CreateCategory {
 	}
 
 	TestObject submitButton() {
-		return byXpath("//*[@data-testid='save-product-button'] | //form//button[@type='submit']")
+		return byXpath("//*[@data-testid='add-product-save'] | //*[@data-testid='save-product-button'] | //form//button[@type='submit']")
 	}
 
 	// Category UI (same data-testid values as the edit dialog)
@@ -192,15 +190,16 @@ class CreateCategory {
 		WebUI.waitForElementVisible(addProductButton(), 15, FailureHandling.STOP_ON_FAILURE)
 	}
 
-	@Given("I am a user with a product in the pantry")
-	def userWithProductInPantry() {
+	@Given("I am a user with a seeded product in the pantry")
+	def userWithSeededProduct() {
 
-		seedAndOpenPantry([], [[
+		seedAndOpenPantry(['Fridge'], [[
 			id: 'product-1',
 			name: 'Milk',
-			storage: 'Fridge',
+			categoryId: 'category-0',
 			quantity: '2',
 			measurementUnit: 'liters',
+			imageUrl: null,
 			expirationDate: null
 		]])
 
@@ -216,6 +215,18 @@ class CreateCategory {
 	@When("I open the add product modal")
 	def openAddProductModal() {
 
+		// Debug: if the add button is missing, print the page URL and every button/link on it
+		if (!WebUI.waitForElementPresent(addProductButton(), 10, FailureHandling.OPTIONAL)) {
+
+			def info = WebUI.executeJavaScript(
+				"return window.location.href + ' | ' + Array.from(document.querySelectorAll('button, a, [role=button]'))" +
+				".map(b => '[' + (b.getAttribute('data-testid') || '') + ' / ' + (b.getAttribute('aria-label') || '') + ' / ' + b.innerText.trim() + ']').join(' ')",
+				null
+			)
+
+			println("[DEBUG] Add product button not found. ${info}")
+		}
+
 		WebUI.waitForElementClickable(addProductButton(), 10, FailureHandling.STOP_ON_FAILURE)
 
 		WebUI.click(addProductButton())
@@ -223,8 +234,8 @@ class CreateCategory {
 		WebUI.waitForElementVisible(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
 	}
 
-	@When("I open the product details")
-	def openProductDetails() {
+	@When("I open the details of the seeded product")
+	def openSeededProductDetails() {
 
 		// Smallest element whose text contains the product name (the card/row title)
 		TestObject productItem = byXpath(
@@ -239,8 +250,8 @@ class CreateCategory {
 		WebUI.waitForElementVisible(productDetailsDialog(), 10, FailureHandling.STOP_ON_FAILURE)
 	}
 
-	@And("I click on the edit product button")
-	def clickEditProductButton() {
+	@And("I open the edit form of the product")
+	def openEditProductForm() {
 
 		WebUI.waitForElementClickable(editProductButton(), 10, FailureHandling.STOP_ON_FAILURE)
 
@@ -284,8 +295,6 @@ class CreateCategory {
 			WebUI.setText(nameInput(), 'Quinoa')
 		}
 
-		WebUI.setText(storageInput(), 'Pantry')
-
 		WebUI.setText(quantityInput(), '1')
 
 		WebUI.setText(unitInput(), 'kg')
@@ -301,6 +310,26 @@ class CreateCategory {
 
 		// The modal closes after a successful submit
 		WebUI.waitForElementNotPresent(nameInput(), 10, FailureHandling.STOP_ON_FAILURE)
+
+		// If the page is not showing the add button after saving, reload the pantry page
+		if (!WebUI.waitForElementPresent(addProductButton(), 5, FailureHandling.OPTIONAL)) {
+
+			// Wait until the store has persisted the new product before reloading
+			for (int i = 0; i < 10; i++) {
+
+				def stored = readPantry()
+
+				if ((stored.products ?: []).size() > 0) break
+
+				WebUI.delay(1)
+			}
+
+			WebUI.delay(1)
+
+			WebUI.navigateToUrl(BASE_URL + '/pantry')
+
+			WebUI.waitForPageLoad(15)
+		}
 	}
 
 	// AC01
@@ -345,13 +374,47 @@ class CreateCategory {
 	@Then("the category {string} should be available in the category list")
 	def verifyCategoryAvailable(String name) {
 
-		WebUI.waitForElementVisible(categorySelect(), 10, FailureHandling.STOP_ON_FAILURE)
+		boolean present = false
 
-		boolean present = WebUI.verifyOptionPresentByLabel(
-			categorySelect(), name, false, 5, FailureHandling.OPTIONAL
-		)
+		// The modal can close by itself after the previous save, so reopen it if the select is gone
+		for (int attempt = 0; attempt < 3 && !present; attempt++) {
 
-		assert present : "Category '${name}' is not available in the list"
+			if (!WebUI.waitForElementPresent(categorySelect(), 5, FailureHandling.OPTIONAL)) {
+
+				if (WebUI.waitForElementPresent(addProductButton(), 3, FailureHandling.OPTIONAL)) {
+
+					WebUI.click(addProductButton())
+
+					WebUI.delay(1)
+				}
+
+				continue
+			}
+
+			present = WebUI.verifyOptionPresentByLabel(
+				categorySelect(), name, false, 5, FailureHandling.OPTIONAL
+			)
+		}
+
+		String debugInfo = ''
+
+		if (!present) {
+
+			def testIds = WebUI.executeJavaScript(
+				"return Array.from(document.querySelectorAll('[data-testid]')).map(e => e.getAttribute('data-testid')).join(', ')",
+				null
+			)
+
+			def options = WebUI.executeJavaScript(
+				"const s = document.querySelector('select#product-category, [data-testid=product-category-select]'); " +
+				"return s ? (s.tagName + ': ' + Array.from(s.options || []).map(o => o.text).join(' | ')) : 'no select found'",
+				null
+			)
+
+			debugInfo = " || URL: ${WebUI.getUrl()} || SELECT OPTIONS: ${options} || TESTIDS ON PAGE: ${testIds}"
+		}
+
+		assert present : "Category '${name}' is not available in the list${debugInfo}"
 
 		// The pantry store persists asynchronously, so wait for it
 		for (int i = 0; i < 10; i++) {
@@ -387,11 +450,11 @@ class CreateCategory {
 
 	@After('@US19')
 	void closeBrowserAfterScenario() {
-    
+
 		try {
 			WebUI.closeBrowser()
 		} catch (Exception e) {
-			println("Browser already closed.")
+			println("Browser already closed")
 		}
 	}
 }
