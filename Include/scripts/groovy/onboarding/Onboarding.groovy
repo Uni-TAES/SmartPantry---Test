@@ -1,82 +1,79 @@
+
 package onboarding
 
-import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
-
+import com.kms.katalon.core.testobject.ConditionType
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+
+import groovy.json.JsonSlurper
 
 import io.cucumber.java.en.And
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
-import com.kms.katalon.core.testobject.ConditionType
-import com.kms.katalon.core.testobject.TestObject
-import com.kms.katalon.core.testobject.ConditionType
 
 class Onboarding {
 
-	private def getStoredProfile() {
-		def result = WebUI.executeJavaScript("""
-        const data = JSON.parse(localStorage.getItem('profiles'));
+    private TestObject byTestId(String testId) {
+        TestObject object = new TestObject(testId)
 
-        const profile = data.profiles.find(
-            profile => profile.id === data.activeProfileId
-        );
+        object.addProperty(
+            'xpath',
+            ConditionType.EQUALS,
+            "//*[@data-testid='${testId}']"
+        )
 
-        return JSON.stringify(profile);
-    """, [])
-	
-		println("STORED PROFILE: ${result}")
-	
-		assert result != null && result != "null" :
-			"Active household profile was not found"
-	
-		return new groovy.json.JsonSlurper().parseText(result)
-	}
+        return object
+    }
+
+    private def getStoredProfile() {
+        def result = WebUI.executeJavaScript("""
+            const data = JSON.parse(localStorage.getItem('profiles'));
+
+            if (!data || !Array.isArray(data.profiles)) {
+                return null;
+            }
+
+            const profile = data.profiles.find(
+                profile => profile.id === data.activeProfileId
+            );
+
+            return profile ? JSON.stringify(profile) : null;
+        """, [])
+
+        assert result != null && result != "null" :
+            "Active household profile was not found"
+
+        return new JsonSlurper().parseText(result)
+    }
 
     @Then("I should see the household profile setup before the dashboard")
     def verifyHouseholdProfileSetup() {
-        WebUI.verifyElementVisible(
-            findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Onboarding Title')
-        )
+        WebUI.verifyElementVisible(byTestId('profile-form-title'))
     }
 
     @Then("I should see the dashboard")
-    def I_should_see_the_dashboard() {
-        WebUI.verifyElementVisible(
-            findTestObject("Page_Smart Pantry/Dashboard/Page_Smart Pantry/Smart Pantry Dashboard")
-        )
+    def verifyDashboard() {
+        WebUI.verifyElementVisible(byTestId('smart_pantry_dashboard'))
     }
 
     @When("I select {int} servings")
-	def selectServings(int servings) {
-		WebUI.click(findTestObject(
-			'Page_Smart Pantry/Onboarding/Page_Smart Pantry/Serving count'
-		))
-	
-		def option = new TestObject("serving-count-${servings}")
-		option.addProperty(
-			"css",
-			ConditionType.EQUALS,
-			"[data-testid='serving-count-${servings}']"
-		)
-	
-		WebUI.click(option)
-	}
+    def selectServings(int servings) {
+        WebUI.click(byTestId('serving-count-select'))
 
-	@And("I confirm no excluded ingredients")
-	def confirmNoExcludedIngredients() {
-		WebUI.click(
-			findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Excluded Ingredients None')
-		)
-	}
-	
+        TestObject option = byTestId("serving-count-option-${servings}")
+
+        WebUI.waitForElementVisible(option, 5)
+        WebUI.click(option)
+    }
+
+    @And("I confirm no excluded ingredients")
+    def confirmNoExcludedIngredients() {
+        WebUI.click(byTestId('excluded-ingredients-none'))
+    }
+
     @When("I complete the household setup")
     def completeHouseholdSetup() {
-        WebUI.click(
-            findTestObject(
-                'Page_Smart Pantry/Onboarding/Page_Smart Pantry/button_Complete Household Setup'
-            )
-        )
+        WebUI.click(byTestId('submit-profile-button'))
     }
 
     @Then("the household profile should have {int} servings")
@@ -92,15 +89,9 @@ class Onboarding {
     }
 
     @When("I add {string} as a food allergy")
-    def I_type_string_as_a_food_alergy(String allergy) {
-         WebUI.setText(
-	        findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Input'),
-	        allergy
-	    )
-	
-	    WebUI.click(
-	        findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Add')
-	    )
+    def addFoodAllergy(String allergy) {
+        WebUI.setText(byTestId('allergies-input'), allergy)
+        WebUI.click(byTestId('allergies-add'))
     }
 
     @Then("the household profile should contain the allergy {string}")
@@ -113,24 +104,19 @@ class Onboarding {
         println("Verified allergy: ${food}")
     }
 
-	@When("I select {string} as dietary lifestyle")
-	def I_add_string_as_dietary_lifestyle(String lifestyle) {
-		WebUI.click(
-			findTestObject(
-				'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Dietary Lifestyle Select'
-			)
-		)
-	
-		def option = new TestObject("dietary-lifestyle-${lifestyle.toLowerCase()}")
-		option.addProperty(
-			"xpath",
-			ConditionType.EQUALS,
-			"//*[@data-testid='dietary-lifestyle-${lifestyle.toLowerCase()}']"
-		)
-	
-		WebUI.click(option)
-	}
-	
+    @When("I select {string} as dietary lifestyle")
+    def selectDietaryLifestyle(String lifestyle) {
+        String option = lifestyle.toLowerCase().replaceAll(/\s+/, '-')
+
+        WebUI.click(byTestId('dietary-lifestyle-select'))
+
+        TestObject lifestyleOption =
+            byTestId("dietary-lifestyle-option-${option}")
+
+        WebUI.waitForElementVisible(lifestyleOption, 5)
+        WebUI.click(lifestyleOption)
+    }
+
     @Then("the household profile should have {string} dietary lifestyle")
     def verifyDietaryLifestyle(String lifestyle) {
         def profile = getStoredProfile()
@@ -156,18 +142,8 @@ class Onboarding {
 
     @When("I add {string} as an excluded ingredient")
     def addExcludedIngredient(String ingredient) {
-        WebUI.setText(
-            findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Excluded Ingredient Input'
-            ),
-            ingredient
-        )
-
-        WebUI.click(
-            findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Add Ingredient Button'
-            )
-        )
+        WebUI.setText(byTestId('excluded-ingredients-input'), ingredient)
+        WebUI.click(byTestId('excluded-ingredients-add'))
     }
 
     @Then("the household profile should contain the excluded ingredients {string} and {string}")
@@ -188,9 +164,11 @@ class Onboarding {
         def result = WebUI.executeJavaScript("""
             const data = JSON.parse(localStorage.getItem('profiles'));
 
-            return data &&
-                   Array.isArray(data.profiles) &&
-                   data.profiles.length > 0;
+            return Boolean(
+                data &&
+                Array.isArray(data.profiles) &&
+                data.profiles.length > 0
+            );
         """, [])
 
         assert result == true :
@@ -208,62 +186,50 @@ class Onboarding {
 
         println("Verified that household profile is the default profile")
     }
-	
-	@When("I select no food allergies")
-	def selectNoFoodAllergies() {
-		WebUI.click(
-			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/No Allergies Checkbox')
-		)
-	}
-	
-	@Then("the household profile should have no food allergies")
-	def verifyNoFoodAllergies() {
-		def profile = getStoredProfile()
 
-		assert profile.allergies != null && profile.allergies.isEmpty() :
-			"Expected no food allergies, but found: ${profile.allergies}"
+    @When("I select no food allergies")
+    def selectNoFoodAllergies() {
+        WebUI.click(byTestId('allergies-none'))
+    }
 
-		println("Verified that household has no food allergies")
-	}
-	
-	@When("I enter {string} as the household profile name")
-	def enterHouseholdProfileName(String name) {
-		WebUI.setText(
-			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Profile Name'),
-			name
-		)
-	}
+    @Then("the household profile should have no food allergies")
+    def verifyNoFoodAllergies() {
+        def profile = getStoredProfile()
 
-	@Then("the household profile should have the name {string}")
-	def verifyHouseholdProfileName(String name) {
-		def profile = getStoredProfile()
+        assert profile.allergies != null && profile.allergies.isEmpty() :
+            "Expected no food allergies, but found: ${profile.allergies}"
 
-		assert profile.name == name :
-			"Expected household profile name '${name}', but found '${profile.name}'"
+        println("Verified that household has no food allergies")
+    }
 
-		println("Verified household profile name: ${profile.name}")
-	}
-	
-	
-	@Then("the food allergies input should be disabled")
-	def verifyAllergiesInputDisabled() {
-		def input = findTestObject(
-			'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Input'
-		)
-	
-		WebUI.verifyElementPresent(input, 5)
-		WebUI.verifyElementNotClickable(input)
-	}
-	
-	@Then("the existing food allergies should be removed")
-	def verifyExistingAllergiesRemoved() {
-		def allergy = new TestObject('allergies-item-0')
-		allergy.addProperty(
-			'xpath',
-			ConditionType.EQUALS,
-			"//*[@data-testid='allergies-item-0']"
-		)
-	
-		WebUI.verifyElementNotPresent(allergy, 5)
-	}
+    @When("I enter {string} as the household profile name")
+    def enterHouseholdProfileName(String name) {
+        WebUI.setText(byTestId('profile-name-input'), name)
+    }
+
+    @Then("the household profile should have the name {string}")
+    def verifyHouseholdProfileName(String name) {
+        def profile = getStoredProfile()
+
+        assert profile.name == name :
+            "Expected household profile name '${name}', but found '${profile.name}'"
+
+        println("Verified household profile name: ${profile.name}")
+    }
+
+    @Then("the food allergies input should be disabled")
+    def verifyAllergiesInputDisabled() {
+        TestObject input = byTestId('allergies-input')
+
+        WebUI.verifyElementPresent(input, 5)
+        WebUI.verifyElementNotClickable(input)
+    }
+
+    @Then("the existing food allergies should be removed")
+    def verifyExistingAllergiesRemoved() {
+        WebUI.verifyElementNotPresent(
+            byTestId('allergies-item-0'),
+            5
+        )
+    }
 }
