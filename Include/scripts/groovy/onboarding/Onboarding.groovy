@@ -2,59 +2,74 @@ package onboarding
 
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 
+import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
 import io.cucumber.java.en.And
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
+import com.kms.katalon.core.testobject.ConditionType
+import com.kms.katalon.core.testobject.TestObject
+import com.kms.katalon.core.testobject.ConditionType
 
 class Onboarding {
 
-    private def getStoredProfile() {
-        def result = WebUI.executeJavaScript("""
-            const data = JSON.parse(localStorage.getItem('profiles'));
+	private def getStoredProfile() {
+		def result = WebUI.executeJavaScript("""
+        const data = JSON.parse(localStorage.getItem('profiles'));
 
-            if (!data || !Array.isArray(data.profiles)) {
-                return null;
-            }
+        const profile = data.profiles.find(
+            profile => profile.id === data.activeProfileId
+        );
 
-            const profile = data.profiles.find(
-                profile => profile.id === data.activeProfileId
-            );
-
-            return profile ? JSON.stringify(profile) : null;
-        """, [])
-
-        assert result != null : "Active household profile was not found"
-
-        return new groovy.json.JsonSlurper().parseText(result)
-    }
+        return JSON.stringify(profile);
+    """, [])
+	
+		println("STORED PROFILE: ${result}")
+	
+		assert result != null && result != "null" :
+			"Active household profile was not found"
+	
+		return new groovy.json.JsonSlurper().parseText(result)
+	}
 
     @Then("I should see the household profile setup before the dashboard")
     def verifyHouseholdProfileSetup() {
         WebUI.verifyElementVisible(
-            findTestObject('Page_Smart Pantry/h1_Household Profile Setup')
+            findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Onboarding Title')
         )
     }
 
     @Then("I should see the dashboard")
     def I_should_see_the_dashboard() {
         WebUI.verifyElementVisible(
-            findTestObject("Page_Smart Pantry/h1_Dashboard")
+            findTestObject("Page_Smart Pantry/Dashboard/Page_Smart Pantry/Smart Pantry Dashboard")
         )
     }
 
     @When("I select {int} servings")
-    def selectFourServings(int servings) {
-        WebUI.selectOptionByLabel(
-            findTestObject(
-                'Page_Smart Pantry/Onboarding/Page_Smart Pantry/select_How many people do you cook for'
-            ),
-            servings.toString(),
-            false
-        )
-    }
+	def selectServings(int servings) {
+		WebUI.click(findTestObject(
+			'Page_Smart Pantry/Onboarding/Page_Smart Pantry/Serving count'
+		))
+	
+		def option = new TestObject("serving-count-${servings}")
+		option.addProperty(
+			"css",
+			ConditionType.EQUALS,
+			"[data-testid='serving-count-${servings}']"
+		)
+	
+		WebUI.click(option)
+	}
 
+	@And("I confirm no excluded ingredients")
+	def confirmNoExcludedIngredients() {
+		WebUI.click(
+			findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Excluded Ingredients None')
+		)
+	}
+	
     @When("I complete the household setup")
     def completeHouseholdSetup() {
         WebUI.click(
@@ -77,19 +92,15 @@ class Onboarding {
     }
 
     @When("I add {string} as a food allergy")
-    def I_type_string_as_a_food_alergy(String string) {
-        WebUI.setText(
-            findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_e.g. Peanuts'
-            ),
-            string
-        )
-
-        WebUI.click(
-            findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/button_Add Allergy'
-            )
-        )
+    def I_type_string_as_a_food_alergy(String allergy) {
+         WebUI.setText(
+	        findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Input'),
+	        allergy
+	    )
+	
+	    WebUI.click(
+	        findTestObject('Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Add')
+	    )
     }
 
     @Then("the household profile should contain the allergy {string}")
@@ -102,17 +113,24 @@ class Onboarding {
         println("Verified allergy: ${food}")
     }
 
-    @When("I add {string} as dietary lifestyle")
-    def I_add_string_as_dietary_lifestyle(String string) {
-        WebUI.selectOptionByLabel(
-            findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/select_Select dietary lifestyle'
-            ),
-            string,
-            false
-        )
-    }
-
+	@When("I select {string} as dietary lifestyle")
+	def I_add_string_as_dietary_lifestyle(String lifestyle) {
+		WebUI.click(
+			findTestObject(
+				'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Dietary Lifestyle Select'
+			)
+		)
+	
+		def option = new TestObject("dietary-lifestyle-${lifestyle.toLowerCase()}")
+		option.addProperty(
+			"xpath",
+			ConditionType.EQUALS,
+			"//*[@data-testid='dietary-lifestyle-${lifestyle.toLowerCase()}']"
+		)
+	
+		WebUI.click(option)
+	}
+	
     @Then("the household profile should have {string} dietary lifestyle")
     def verifyDietaryLifestyle(String lifestyle) {
         def profile = getStoredProfile()
@@ -140,14 +158,14 @@ class Onboarding {
     def addExcludedIngredient(String ingredient) {
         WebUI.setText(
             findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_e.g. Mushrooms'
+                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Excluded Ingredient Input'
             ),
             ingredient
         )
 
         WebUI.click(
             findTestObject(
-                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/button_Add Ingredient'
+                'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Add Ingredient Button'
             )
         )
     }
@@ -194,7 +212,7 @@ class Onboarding {
 	@When("I select no food allergies")
 	def selectNoFoodAllergies() {
 		WebUI.click(
-			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_I have no food allergies')
+			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/No Allergies Checkbox')
 		)
 	}
 	
@@ -211,7 +229,7 @@ class Onboarding {
 	@When("I enter {string} as the household profile name")
 	def enterHouseholdProfileName(String name) {
 		WebUI.setText(
-			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/input_e.g. Holidays'),
+			findTestObject('Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Profile Name'),
 			name
 		)
 	}
@@ -224,5 +242,28 @@ class Onboarding {
 			"Expected household profile name '${name}', but found '${profile.name}'"
 
 		println("Verified household profile name: ${profile.name}")
+	}
+	
+	
+	@Then("the food allergies input should be disabled")
+	def verifyAllergiesInputDisabled() {
+		def input = findTestObject(
+			'Object Repository/Page_Smart Pantry/Onboarding/Page_Smart Pantry/Allergies Input'
+		)
+	
+		WebUI.verifyElementPresent(input, 5)
+		WebUI.verifyElementNotClickable(input)
+	}
+	
+	@Then("the existing food allergies should be removed")
+	def verifyExistingAllergiesRemoved() {
+		def allergy = new TestObject('allergies-item-0')
+		allergy.addProperty(
+			'xpath',
+			ConditionType.EQUALS,
+			"//*[@data-testid='allergies-item-0']"
+		)
+	
+		WebUI.verifyElementNotPresent(allergy, 5)
 	}
 }

@@ -3,7 +3,7 @@ import static com.kms.katalon.core.checkpoint.CheckpointFactory.findCheckpoint
 import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
 import static com.kms.katalon.core.testdata.TestDataFactory.findTestData
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
-
+import internal.GlobalVariable
 import com.kms.katalon.core.annotation.Keyword
 import com.kms.katalon.core.checkpoint.Checkpoint
 import com.kms.katalon.core.checkpoint.CheckpointFactory
@@ -49,7 +49,7 @@ class Common {
 	@Given("I am a new user")
     def I_am_a_new_user() {
         WebUI.openBrowser('')
-        WebUI.navigateToUrl('http://localhost:5173')
+        WebUI.navigateToUrl(GlobalVariable.G_APP_URL)
 
         WebUI.executeJavaScript('localStorage.clear();', [])
         WebUI.refresh()
@@ -58,7 +58,7 @@ class Common {
 	@Given("I am a returning user")
     def I_am_a_returning_user() {
         WebUI.openBrowser('')
-        WebUI.navigateToUrl('http://localhost:5173')
+        WebUI.navigateToUrl(GlobalVariable.G_APP_URL)
 
         WebUI.executeJavaScript('''
             const profile = {
