@@ -387,11 +387,11 @@ class CreateCategory {
 
 	@After('@US19')
 	void closeBrowserAfterScenario() {
-
+    
 		try {
 			WebUI.closeBrowser()
 		} catch (Exception e) {
-			println("Browser already closed")
+			println("Browser already closed.")
 		}
 	}
 }
