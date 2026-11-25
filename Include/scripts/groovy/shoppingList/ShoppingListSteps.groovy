@@ -10,10 +10,11 @@ import groovy.json.JsonOutput
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
+import internal.GlobalVariable
 
 class ShoppingListSteps {
 
-	private static final String BASE_URL = 'http://localhost:5173'
+	private static final String BASE_URL = GlobalVariable.G_APP_URL
 
 	private List items = []
 
