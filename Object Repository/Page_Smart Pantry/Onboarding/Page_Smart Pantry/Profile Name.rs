@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@id='household-name' and @data-testid='profile_name_input']</value>
+         <value>//*[@id='household-name' and @data-testid='profile-name-input']</value>
       </entry>
       <entry>
          <key>CSS</key>

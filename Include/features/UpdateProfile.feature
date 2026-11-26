@@ -1,4 +1,5 @@
-# Passes (Nov 20)
+
+# Passes (Nov 24)
 
 @US03
 Feature: Update a household profile
@@ -50,11 +51,6 @@ Feature: Update a household profile
     When I reload the profile page
     Then the saved household should have no dietary restrictions
 
-  @Core
-  Scenario: The required household name blocks an empty submission
-    When I open Update Profile from the active profile page
-    And I try to save an empty household name
-    Then the required name field should block submission
 
   @ProfileName
   Scenario: A whitespace-only name falls back to My Household

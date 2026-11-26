@@ -1,0 +1,14 @@
+{
+  "cucumberautocomplete.steps": [
+    "Include/scripts/groovy/**/*.groovy"
+  ],
+  "cucumberautocomplete.syncfeatures": "Include/features/**/*.feature",
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.strictGherkinValidation": false,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
+}
