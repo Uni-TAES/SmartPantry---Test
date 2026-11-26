@@ -71,6 +71,18 @@ class ShoppingListSteps {
         ]
         seed()
     }
+	
+	@Given('the shopping list has the purchased item {string} with quantity {string} and unit {string}')
+	def listWithPurchasedItemDetails(String name, String quantity, String unit) {
+		items << [
+			id: UUID.randomUUID().toString(),
+			name: name,
+			quantity: quantity.toBigDecimal(),
+			unit: unit,
+			checked: true
+		]
+		seed()
+	}
 
     @When('I open the shopping list')
     def openShoppingList() {
