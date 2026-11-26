@@ -1,32 +1,43 @@
-#Author: your.email@your.domain.com
-#Keywords Summary :
-#Feature: List of scenarios.
-#Scenario: Business rule through list of steps with arguments.
-#Given: Some precondition step
-#When: Some key actions
-#Then: To observe outcomes or validation
-#And,But: To enumerate more Given,When,Then steps
-#Scenario Outline: List of steps for data-driven as an Examples and <placeholder>
-#Examples: Container for s table
-#Background: List of steps run before each of the scenarios
-#""" (Doc Strings)
-#| (Data Tables)
-#@ (Tags/Labels):To group Scenarios
-#<> (placeholder)
-#""
-## (Comments)
-#Sample Feature Definition Template
-@tag
-Feature: Title of your feature
-  I want to use this template for my feature file
+@US57
+Feature: US57 - Mark and unmark purchased items
 
-  @tag1
-  Scenario Outline: Title of your scenario outline
-    Given I want to write a step with "<name>"
-    When I check for the <value> in step
-    Then I verify the "<status>" in step
+  Background:
+    Given I am a returning user
 
-    Examples: 
-      | name  | value | status  |
-      | name1 |     5 | success |
-      | name2 |     7 | Fail    |
+  Scenario: Each item provides a control to mark it as purchased
+    Given the shopping list has the item "Milk" with quantity "2" and unit "liters"
+    When I open the shopping list
+    Then the shopping list item "Milk" should have a purchase checkbox
+
+  Scenario: Mark an item as purchased
+    Given the shopping list has the item "Milk" with quantity "2" and unit "liters"
+    When I open the shopping list
+    And I mark the shopping list item "Milk" as purchased
+    Then the shopping list item "Milk" should be marked as purchased
+
+  Scenario: Purchased items are visually distinguishable from items to buy
+    Given the shopping list has the item "Milk" with quantity "2" and unit "liters"
+    And the shopping list has the purchased item "Eggs"
+    When I open the shopping list
+    Then the shopping list item "Eggs" should be shown as crossed out
+    And the shopping list item "Milk" should not be shown as crossed out
+
+  Scenario: Unmark a purchased item
+    Given the shopping list has the purchased item "Eggs"
+    When I open the shopping list
+    And I unmark the shopping list item "Eggs" as purchased
+    Then the shopping list item "Eggs" should be marked as to buy
+
+  Scenario: Marking an item as purchased does not move it to the pantry
+    Given the shopping list has the item "Milk" with quantity "2" and unit "liters"
+    When I open the shopping list
+    And I mark the shopping list item "Milk" as purchased
+    Then the shopping list should show 1 item
+    And the pantry should not contain "Milk"
+
+  Scenario: Purchase status persists after reloading the page
+    Given the shopping list has the item "Milk" with quantity "2" and unit "liters"
+    When I open the shopping list
+    And I mark the shopping list item "Milk" as purchased
+    And I reload the shopping list page
+    Then the shopping list item "Milk" should be marked as purchased
