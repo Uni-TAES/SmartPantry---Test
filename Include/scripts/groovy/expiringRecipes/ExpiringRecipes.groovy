@@ -4,20 +4,20 @@ import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 
 import io.cucumber.java.en.Then
 
-import static recipeSearch.RecipeSearchSteps.byTestId
-import static recipeSearch.RecipeSearchSteps.inCard
-import static recipeSearch.RecipeSearchSteps.splitList
-import static recipeSearch.RecipeSearchSteps.texts
-import static recipeSearch.RecipeSearchSteps.waitForCards
+import static recipeSearch.RecipeSearch.byTestId
+import static recipeSearch.RecipeSearch.inCard
+import static recipeSearch.RecipeSearch.splitList
+import static recipeSearch.RecipeSearch.texts
+import static recipeSearch.RecipeSearch.waitForCards
 
 /**
  * US23 - Prioritize recipes that use expiring ingredients.
  *
  * Opening the recipe screen and searching use the US10 steps
- * (RecipeSearchSteps); products with expiration dates use the US35 steps
+ * (RecipeSearch); products with expiration dates use the US35 steps
  * (ExpirationAlerts).
  */
-class ExpiringRecipesSteps {
+class ExpiringRecipes {
 
     @Then('the recipe cards should be in the order {string}')
     def verifyCardOrder(String titles) {

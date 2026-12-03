@@ -19,7 +19,7 @@ import io.cucumber.java.en.When
  * (US55 AddMissingIngredients, US23 ExpiringRecipes): opening the recipe
  * screen, searching, and the fake Spoonacular API.
  */
-class RecipeSearchSteps {
+class RecipeSearch {
 
     private static final String BASE_URL = GlobalVariable.G_APP_URL
 
