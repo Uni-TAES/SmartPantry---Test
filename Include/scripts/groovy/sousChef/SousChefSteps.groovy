@@ -107,56 +107,70 @@ class SousChefSteps {
         WebUI.verifyElementHasAttribute(testId('sous-chef-generate'), 'disabled', 5)
     }
 
-    @When('I select only Rice and generate using a fixed recipe response')
-    void generateFromRice() {
-        Map recipe = [
+    private Map fixedRecipe(int servings) {
+        return [
             title: 'Lemon rice',
-            servings: 4,
+            servings: servings,
             preparationTime: 5,
             cookingTime: 15,
             ingredients: [[name: 'Rice', quantity: 150, unit: 'g']],
             instructions: ['Rinse the rice.', 'Cook the rice.']
         ]
+    }
 
-        // Stub only the generation endpoint. Capture the real UI request before replying.
+    private void stubGenerationResponses(List<Map> responses) {
+        // Keep real clicks and capture each UI request; replace only the generation response.
         WebUI.executeJavaScript(
             '''
-            const recipe = arguments[0];
+            const responses = JSON.parse(arguments[0]);
             const originalFetch = window.fetch.bind(window);
             window.sousChefTestRequests = [];
             window.fetch = (input, options) => {
                 const url = new URL(input instanceof Request ? input.url : input, location.href);
-                if (url.origin === location.origin && url.pathname === '/api/recipes/generate') {
-                    const method = options?.method ?? (input instanceof Request ? input.method : 'GET');
-                    if (method.toUpperCase() !== 'POST') {
-                        return Promise.resolve(new Response(null, { status: 405 }));
-                    }
-                    window.sousChefTestRequests.push(JSON.parse(options.body));
-                    return Promise.resolve(new Response(recipe, {
-                        status: 200,
-                        headers: { 'Content-Type': 'application/json' }
-                    }));
+                if (url.origin !== location.origin || url.pathname !== '/api/recipes/generate') {
+                    return originalFetch(input, options);
                 }
-                return originalFetch(input, options);
+                if (options?.method?.toUpperCase() !== 'POST') {
+                    return Promise.resolve(new Response(null, { status: 405 }));
+                }
+                window.sousChefTestRequests.push(JSON.parse(options.body));
+                const response = responses.shift();
+                if (!response) {
+                    return Promise.reject(new Error('Unexpected recipe generation request.'));
+                }
+                return Promise.resolve(new Response(JSON.stringify(response.body), {
+                    status: response.status,
+                    headers: { 'Content-Type': 'application/json' }
+                }));
             };
             ''',
-            [JsonOutput.toJson(recipe)]
+            [JsonOutput.toJson(responses)]
         )
+    }
 
-        WebUI.click(testId('sous-chef-ingredient-sous-chef-rice'))
+    private List generationRequests() {
+        String requestJson = WebUI.executeJavaScript(
+            'return JSON.stringify(window.sousChefTestRequests);', []
+        ) as String
+        return new JsonSlurper().parseText(requestJson) as List
+    }
+
+    private void clickGenerate() {
         TestObject generate = testId('sous-chef-generate')
         assert WebUI.waitForElementClickable(generate, 5)
         WebUI.click(generate)
     }
 
+    @When('I select only Rice and generate using a fixed recipe response')
+    void generateFromRice() {
+        stubGenerationResponses([[status: 200, body: fixedRecipe(4)]])
+        selectRice()
+        clickGenerate()
+    }
     @Then('the recipe request contains only Rice and the active household constraints')
     void verifyRecipeRequest() {
         assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
-        String requestJson = WebUI.executeJavaScript(
-            'return JSON.stringify(window.sousChefTestRequests);', []
-        ) as String
-
-        assert new JsonSlurper().parseText(requestJson) == [[
+        assert generationRequests() == [[
             ingredients: ['Rice'],
             servings: 4,
             dietaryLifestyle: 'Vegan',
@@ -178,6 +192,92 @@ class SousChefSteps {
         WebUI.verifyElementText(element(RESULT + '//ol/li[2]'), 'Cook the rice.')
     }
 
+    @When('I select Rice in the Sous-Chef')
+    void selectRice() {
+        WebUI.click(testId('sous-chef-ingredient-sous-chef-rice'))
+    }
+
+    @When('I change the Sous-Chef servings to {string}')
+    void changeServings(String servings) {
+        WebUI.setText(testId('sous-chef-servings'), servings)
+    }
+
+    @Then('the Sous-Chef servings field shows {string}')
+    void verifyServingsField(String servings) {
+        TestObject target = testId('sous-chef-servings')
+        assert WebUI.waitForElementVisible(target, 10)
+        WebUI.verifyElementAttributeValue(target, 'value', servings, 5)
+    }
+
+    @When('I generate with a simulated timeout followed by a successful recipe')
+    void generateWithTimeoutThenSuccess() {
+        stubGenerationResponses([
+            [status: 504, body: [error: 'Recipe generation timed out.']],
+            [status: 200, body: [status: 'generated', recipe: fixedRecipe(2)]]
+        ])
+        clickGenerate()
+    }
+
+    @Then('I see a timeout message and can try again')
+    void verifyTimeout() {
+        TestObject alert = element("//*[@role='alert' and contains(., 'Recipe generation timed out.')]")
+        assert WebUI.waitForElementVisible(alert, 10)
+        WebUI.verifyElementText(testId('sous-chef-generate'), 'Try again')
+    }
+
+    @When('I retry generation without editing the form')
+    void retryGeneration() {
+        clickGenerate()
+    }
+
+    @Then('both generation requests contain the same ingredients and servings')
+    void verifyRetryRequest() {
+        assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
+        List requests = generationRequests()
+        assert requests.size() == 2
+        assert requests[0].ingredients == ['Rice']
+        assert requests[0].servings == 2
+        assert requests[1] == requests[0]
+    }
+
+    @When('I generate with a fixed recipe for {int} servings')
+    void generateForServings(int servings) {
+        stubGenerationResponses([[status: 200, body: [status: 'generated', recipe: fixedRecipe(servings)]]])
+        clickGenerate()
+    }
+
+    @Then('the recipe request uses {int} servings')
+    void verifyRequestedServings(int servings) {
+        assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
+        List requests = generationRequests()
+        assert requests.size() == 1
+        assert requests[0].servings == servings
+    }
+
+    @Then('the Sous-Chef recipe shows {string}')
+    void verifyRecipeServings(String servingsText) {
+        assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
+        assert WebUI.getText(element(RESULT + '/p')).contains(servingsText)
+    }
+
+    @When('I reload the Sous-Chef page')
+    void reloadSousChef() {
+        WebUI.refresh()
+    }
+
+    @When('I generate with an explicit no-recipe response')
+    void generateWithNoRecipe() {
+        stubGenerationResponses([[status: 200, body: [status: 'no_recipe']]])
+        clickGenerate()
+    }
+
+    @Then('I see guidance to change ingredients and Rice stays selected')
+    void verifyNoRecipeGuidance() {
+        TestObject alert = element("//*[@role='alert' and contains(., 'Try adding or changing ingredients.')]")
+        assert WebUI.waitForElementVisible(alert, 10)
+        WebUI.verifyElementChecked(testId('sous-chef-ingredient-sous-chef-rice'), 5)
+        WebUI.verifyElementNotPresent(testId('sous-chef-result'), 1)
+    }
     @After
     void closeSousChefBrowser() {
         if (browserOpened) {
