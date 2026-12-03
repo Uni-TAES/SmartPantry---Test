@@ -1,4 +1,4 @@
-package recipes
+package recipeSearch
 
 import com.kms.katalon.core.model.FailureHandling
 import com.kms.katalon.core.testobject.ConditionType
@@ -13,63 +13,71 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 
 /**
- * US10 - Search recipes based on pantry stock
- * US55 - Add missing ingredients from a recipe
- * US23 - Prioritize recipes that use expiring ingredients
+ * US10 - Search recipes based on pantry stock.
+ *
+ * Also has the steps and helpers shared by the other recipe features
+ * (US55 AddMissingIngredients, US23 ExpiringRecipes): opening the recipe
+ * screen, searching, and the fake Spoonacular API.
  */
-class RecipeSteps {
+class RecipeSearchSteps {
 
     private static final String BASE_URL = GlobalVariable.G_APP_URL
 
-    // How the stubbed recipe API answers in this scenario (see RecipeApiStub)
+    // How the fake recipe API answers in this scenario
     private String apiMode = 'ok'
     private int apiDelayMs = 0
 
-    private TestObject byXpath(String name, String xpath) {
+    // ---------- Helpers (also used by the US55 and US23 steps) ----------
+
+    static TestObject byXpath(String name, String xpath) {
         TestObject object = new TestObject(name)
         object.addProperty('xpath', ConditionType.EQUALS, xpath)
         return object
     }
 
-    private TestObject byTestId(String id) {
+    static TestObject byTestId(String id) {
         return byXpath('testid ' + id, "//*[@data-testid='" + id + "']")
     }
 
-    private String cardXpath(String title) {
+    static String cardXpath(String title) {
         return "//*[@data-testid='recipe-card'][.//*[@data-testid='recipe-card-title' and normalize-space()='" +
             title + "']]"
     }
 
-    private TestObject inCard(String title, String testId) {
+    static TestObject inCard(String title, String testId) {
         return byXpath(testId + ' ' + title, cardXpath(title) + "//*[@data-testid='" + testId + "']")
     }
 
-    // Each row reads like "0.5 cup brown sugar", so match rows whose text ends with the name
-    private TestObject ingredientRow(String name) {
-        String text = "normalize-space(span[1])"
-        return byXpath('ingredient ' + name,
-            "//*[@data-testid='recipe-details-ingredient'][substring(" + text + ", string-length(" + text +
-            ") - " + (name.length() - 1) + ") = '" + name + "']")
+    static void waitForCards() {
+        WebUI.waitForElementVisible(byTestId('recipe-results'), 10)
+    }
+
+    static List<String> texts(String testId) {
+        return WebUI.findWebElements(byTestId(testId), 5).collect { it.getText().trim() }
+    }
+
+    static List<String> splitList(String value) {
+        return value.split(',').collect { it.trim() }.findAll { it }
     }
 
     // The shopping list confirmation is fixed at the bottom of the screen, so
     // scroll the button to the middle first to make sure nothing covers it
-    private void clickCentered(TestObject object) {
+    static void clickCentered(TestObject object) {
         WebUI.waitForElementClickable(object, 10)
         WebUI.executeJavaScript(
             "arguments[0].scrollIntoView({ block: 'center' })", [WebUI.findWebElement(object, 10)])
         WebUI.click(object)
     }
 
-    private List<String> texts(String testId) {
-        return WebUI.findWebElements(byTestId(testId), 5).collect { it.getText().trim() }
+    // Each row reads like "0.5 cup brown sugar", so match rows whose text ends with the name
+    private static TestObject ingredientRow(String name) {
+        String text = "normalize-space(span[1])"
+        return byXpath('ingredient ' + name,
+            "//*[@data-testid='recipe-details-ingredient'][substring(" + text + ", string-length(" + text +
+            ") - " + (name.length() - 1) + ") = '" + name + "']")
     }
 
-    private List<String> splitList(String value) {
-        return value.split(',').collect { it.trim() }.findAll { it }
-    }
-
-    private void seedPantry(List<String> names) {
+    private static void seedPantry(List<String> names) {
         List products = names.collect { String name ->
             [
                 id: UUID.randomUUID().toString(),
@@ -89,8 +97,101 @@ class RecipeSteps {
         )
     }
 
-    private void waitForCards() {
-        WebUI.waitForElementVisible(byTestId('recipe-results'), 10)
+    // ---------- Fake Spoonacular API ----------
+    // The browser's fetch for api.spoonacular.com is replaced by fixed answers,
+    // so the tests use no API quota and always get the same recipes.
+
+    private static Map ingredient(int id, String name, BigDecimal amount, String unit) {
+        return [id: id, name: name, amount: amount, unit: unit, image: name.replace(' ', '-') + '.jpg']
+    }
+
+    private static final Map EGGS = ingredient(1123, 'eggs', 2, 'large')
+    private static final Map MILK = ingredient(1077, 'milk', 2, 'cups')
+    private static final Map RICE = ingredient(20444, 'rice', 1, 'cup')
+    private static final Map BROWN_SUGAR = ingredient(19334, 'brown sugar', 0.5, 'cup')
+    private static final Map VANILLA = ingredient(1052050, 'vanilla', 0.5, 'teaspoon')
+    private static final Map SOY_SAUCE = ingredient(16124, 'soy sauce', 2, 'tablespoons')
+
+    private static Map recipe(int id, String title, String summary, List used, List missed) {
+        return [
+            id: id,
+            title: title,
+            image: "https://img.spoonacular.com/recipes/${id}-312x231.jpg".toString(),
+            summary: summary,
+            sourceUrl: "https://example.com/recipes/${id}".toString(),
+            readyInMinutes: 30,
+            servings: 4,
+            usedIngredients: used,
+            missedIngredients: missed,
+            unusedIngredients: []
+        ]
+    }
+
+    // GET /recipes/complexSearch, in the order the API returns them
+    private static final List SEARCH_RESULTS = [
+        recipe(101, 'Baked Custard', '<b>Creamy</b> baked custard.', [EGGS, MILK], [BROWN_SUGAR, VANILLA]),
+        recipe(102, 'Egg Fried Rice', 'A quick <i>fried rice</i>.', [EGGS, RICE], [SOY_SAUCE]),
+        recipe(103, 'Rice Pudding', 'Sweet rice pudding.', [RICE, MILK], [])
+    ]
+
+    // GET /recipes/{id}/information. Spoonacular adds lines it could not
+    // recognise with id -1; the app must leave them out.
+    private static final Map INFORMATION = SEARCH_RESULTS.collectEntries { Map result ->
+        Map info = result.findAll { key, value -> !(key in ['usedIngredients', 'missedIngredients', 'unusedIngredients']) }
+        info.extendedIngredients = (result.usedIngredients + result.missedIngredients).sort { it.name } +
+            [[id: -1, name: 'other things needed', amount: 4, unit: 'servings', image: null]]
+        [(result.id.toString()): info]
+    }
+
+    /**
+     * Must run before the recipe page is opened: the app keeps a reference to
+     * fetch when the page is created. Reloading the page removes it.
+     *
+     * @param mode ok | empty (no recipes) | error (503) | limit (402, daily limit reached)
+     */
+    private static void installFakeApi(String mode, int delayMs) {
+        WebUI.executeJavaScript("""
+            window.__recipeApi = {
+                mode: ${JsonOutput.toJson(mode)},
+                delay: ${delayMs},
+                lastIncludeIngredients: null
+            };
+
+            const search = ${JsonOutput.toJson(SEARCH_RESULTS)};
+            const information = ${JsonOutput.toJson(INFORMATION)};
+            const original = window.__originalFetch || window.fetch;
+            window.__originalFetch = original;
+
+            const json = (status, body) => new Response(JSON.stringify(body), {
+                status,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            window.fetch = async (input, init) => {
+                const url = new URL(input instanceof Request ? input.url : String(input));
+
+                if (url.hostname !== 'api.spoonacular.com') return original(input, init);
+
+                const api = window.__recipeApi;
+
+                if (api.delay) await new Promise((resolve) => setTimeout(resolve, api.delay));
+                if (api.mode === 'error') return json(503, { status: 'failure', code: 503 });
+                if (api.mode === 'limit') {
+                    return json(402, { status: 'failure', code: 402, message: 'Your daily points limit has been reached.' });
+                }
+
+                if (url.pathname === '/recipes/complexSearch') {
+                    api.lastIncludeIngredients = url.searchParams.get('includeIngredients');
+                    const results = api.mode === 'empty' ? [] : search;
+                    return json(200, { results, offset: 0, number: results.length, totalResults: results.length });
+                }
+
+                const match = url.pathname.match(/^\\/recipes\\/(\\d+)\\/information\$/);
+                if (match && information[match[1]]) return json(200, information[match[1]]);
+
+                return json(404, { status: 'failure', code: 404 });
+            };
+        """.toString(), [])
     }
 
     // ---------- Pantry ----------
@@ -131,17 +232,18 @@ class RecipeSteps {
     def apiAvailableAgain() {
         apiMode = 'ok'
         apiDelayMs = 0
-        RecipeApiStub.setMode(apiMode, apiDelayMs)
+        WebUI.executeJavaScript(
+            "if (window.__recipeApi) { window.__recipeApi.mode = 'ok'; window.__recipeApi.delay = 0; }", [])
     }
 
     // ---------- Recipe discovery screen ----------
 
     @When('I open the recipe discovery screen')
     def openRecipeScreen() {
-        // Load the app on another page, install the API stub, then open the
-        // recipe screen through the navigation so the page uses the stub
+        // Load the app on another page, install the fake API, then open the
+        // recipe screen through the navigation so the page uses it
         WebUI.navigateToUrl("${BASE_URL}/dashboard")
-        RecipeApiStub.install(apiMode, apiDelayMs)
+        installFakeApi(apiMode, apiDelayMs)
 
         boolean desktop = WebUI.waitForElementVisible(
             byTestId('desktop-navigation-recipes'), 5, FailureHandling.OPTIONAL)
@@ -191,7 +293,8 @@ class RecipeSteps {
     def verifyApiIngredients(String expected) {
         waitForCards()
 
-        String actual = RecipeApiStub.lastIncludeIngredients()
+        String actual = WebUI.executeJavaScript(
+            'return window.__recipeApi ? window.__recipeApi.lastIncludeIngredients : null', [])
 
         assert actual == expected :
             "Expected the recipe API to be asked for '${expected}', but it was asked for '${actual}'"
@@ -301,78 +404,5 @@ class RecipeSteps {
     def verifyIngredientMissing(String name) {
         WebUI.waitForElementVisible(ingredientRow(name), 10)
         WebUI.verifyElementAttributeValue(ingredientRow(name), 'data-in-pantry', 'false', 5)
-    }
-
-    // ---------- US55 - Add missing ingredients ----------
-
-    @When('I add the missing ingredients of {string} to the shopping list')
-    def addMissingFromCard(String title) {
-        waitForCards()
-        clickCentered(inCard(title, 'recipe-card-add-missing'))
-        WebUI.waitForElementVisible(byTestId('recipe-shopping-list-message'), 10)
-    }
-
-    @When('I add the missing ingredients from the recipe page')
-    def addMissingFromRecipePage() {
-        clickCentered(byTestId('recipe-details-add-missing'))
-        WebUI.waitForElementVisible(byTestId('recipe-shopping-list-message'), 10)
-    }
-
-    @Then('I should see the shopping list confirmation {string}')
-    def verifyShoppingListConfirmation(String message) {
-        WebUI.waitForElementVisible(byTestId('recipe-shopping-list-message'), 10)
-
-        String text = WebUI.getText(byTestId('recipe-shopping-list-message'))
-
-        assert text.contains(message) : "Expected the confirmation to contain '${message}', but it was '${text}'"
-    }
-
-    @Then('the add missing ingredients action of {string} should be disabled')
-    def verifyAddMissingDisabled(String title) {
-        waitForCards()
-        WebUI.verifyElementHasAttribute(inCard(title, 'recipe-card-add-missing'), 'disabled', 5)
-    }
-
-    // ---------- US23 - Expiring ingredients ----------
-
-    @Then('the recipe cards should be in the order {string}')
-    def verifyCardOrder(String titles) {
-        waitForCards()
-
-        List<String> actual = texts('recipe-card-title')
-
-        assert actual == splitList(titles) : "Expected the recipes in the order ${splitList(titles)}, but found ${actual}"
-    }
-
-    @Then('the recipe card {string} should be the last recipe card')
-    def verifyLastCard(String title) {
-        waitForCards()
-
-        List<String> actual = texts('recipe-card-title')
-
-        assert actual && actual.last() == title : "Expected '${title}' to be the last recipe, but the order was ${actual}"
-    }
-
-    @Then('the recipe card {string} should be marked as using expiring {string}')
-    def verifyCardExpiring(String title, String names) {
-        waitForCards()
-
-        String text = WebUI.getText(inCard(title, 'recipe-card-expiring'))
-        String expected = "Uses expiring: ${splitList(names).join(', ')}".toString()
-
-        assert text.contains('Use soon') && text.contains(expected) :
-            "Expected '${title}' to be marked with 'Use soon' and '${expected}', but found '${text}'"
-    }
-
-    @Then('the recipe card {string} should not be marked as using expiring ingredients')
-    def verifyCardNotExpiring(String title) {
-        waitForCards()
-        WebUI.verifyElementNotPresent(inCard(title, 'recipe-card-expiring'), 3)
-    }
-
-    @Then('no recipe card should be marked as using expiring ingredients')
-    def verifyNoCardExpiring() {
-        waitForCards()
-        WebUI.verifyElementNotPresent(byTestId('recipe-card-expiring'), 3)
     }
 }
