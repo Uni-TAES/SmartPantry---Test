@@ -369,6 +369,9 @@ class CookModeSteps {
         visible('cook-mode-timer-editor')
     }
 
+    
+        
+    
     @Then('the timer editor should show the current duration')
     void editorCurrentDuration() {
         WebUI.verifyElementAttributeValue(
@@ -399,7 +402,7 @@ class CookModeSteps {
         enterValue('cook-mode-timer-seconds', '0')
     }
 
-    @When('I set the step timer duration to {int} minutes? and {int} seconds?')
+    @When('I set the step timer duration to {int} minute(s) and {int} second(s)')
     void setTimerDuration(int minutes, int seconds) {
         enterValue('cook-mode-timer-minutes', String.valueOf(minutes))
         enterValue('cook-mode-timer-seconds', String.valueOf(seconds))

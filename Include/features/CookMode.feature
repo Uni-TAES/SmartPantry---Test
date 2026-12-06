@@ -1,5 +1,8 @@
+
 @US90
+
 Feature: Cook Mode
+
   As a household user
   I want guided cooking instructions and timers
   So that I can follow a recipe step by step
@@ -43,7 +46,6 @@ Feature: Cook Mode
     When I pause the step timer
     Then the step timer should be paused
     When I resume the step timer
-    
     Then the step timer should be running
     When I reset the step timer
     Then the step timer should be idle
@@ -82,6 +84,9 @@ Feature: Cook Mode
   Scenario: Keep a running timer when navigating away from its step
     Given the Cook Mode fixture has all ingredients and instructions
     When I open Cook Mode for the test recipe
+    And I open the step timer editor
+    And I set the step timer duration to 1 minute and 0 seconds
+    And I save the step timer duration
     And I start the step timer
     And I move to the next cooking step
     Then the current step should not show a timer
@@ -92,6 +97,7 @@ Feature: Cook Mode
   Scenario: Complete and dismiss a step timer alert
     Given the Cook Mode fixture has all ingredients and instructions
     When I open Cook Mode for the test recipe
+    And I open the step timer editor
     And I set the step timer duration to 0 minutes and 1 seconds
     And I save the step timer duration
     And I start the step timer
