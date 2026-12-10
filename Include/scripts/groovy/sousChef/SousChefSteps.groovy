@@ -118,21 +118,22 @@ class SousChefSteps {
             instructions: ['Rinse the rice.', 'Cook the rice.']
         ]
 
-        // Stub only the generation endpoint. Capture the real UI request before replying.
+        // Intercept Gemini and capture the recipe request inside its user message.
         WebUI.executeJavaScript(
             '''
-            const recipe = arguments[0];
+            const result = JSON.stringify({ status: 'generated', recipe: JSON.parse(arguments[0]) });
             const originalFetch = window.fetch.bind(window);
             window.sousChefTestRequests = [];
             window.fetch = (input, options) => {
                 const url = new URL(input instanceof Request ? input.url : input, location.href);
-                if (url.origin === location.origin && url.pathname === '/api/recipes/generate') {
+                if (url.origin === 'https://generativelanguage.googleapis.com' && url.pathname.endsWith(':generateContent')) {
                     const method = options?.method ?? (input instanceof Request ? input.method : 'GET');
                     if (method.toUpperCase() !== 'POST') {
                         return Promise.resolve(new Response(null, { status: 405 }));
                     }
-                    window.sousChefTestRequests.push(JSON.parse(options.body));
-                    return Promise.resolve(new Response(recipe, {
+                    const payload = JSON.parse(options.body);
+                    window.sousChefTestRequests.push(JSON.parse(payload.contents[0].parts[0].text));
+                    return Promise.resolve(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: result }] } }] }), {
                         status: 200,
                         headers: { 'Content-Type': 'application/json' }
                     }));
