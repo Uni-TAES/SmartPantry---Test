@@ -16,18 +16,6 @@ import selectors.Selectors
 class MobileDesignSteps {
     private final String baseUrl = GlobalVariable.G_APP_URL
 
-    private final String findBox = '''
-        const box = (id) => {
-            const element = document.querySelector('[data-testid="' + id + '"]');
-            if (!element) throw new Error('No element with data-testid ' + id);
-            return element.getBoundingClientRect();
-        };
-    '''
-
-    private Object run(String script, List args = []) {
-        WebUI.executeJavaScript(findBox + script, args)
-    }
-
     @After
     void closeMobileDesignBrowser() {
         try {
@@ -61,7 +49,7 @@ class MobileDesignSteps {
 
     @Then("the page should not scroll sideways")
     void noSidewaysScroll() {
-        Number overflow = run('return document.documentElement.scrollWidth - window.innerWidth;') as Number
+        Number overflow = WebUI.executeJavaScript('return document.documentElement.scrollWidth - window.innerWidth;', []) as Number
 
         assert overflow.intValue() <= 1: "The page is ${overflow} px wider than the screen"
     }
@@ -70,9 +58,9 @@ class MobileDesignSteps {
     void navigationTouchSize(int minimum) {
         List ids = ['dashboard', 'pantry', 'shopping-list', 'recipes'].collect { 'mobile-navigation-' + it }
 
-        List sizes = run('''
+        List sizes = WebUI.executeJavaScript('''
             return JSON.parse(arguments[0]).map(id => {
-                const rect = box(id);
+                const rect = document.querySelector('[data-testid="' + id + '"]').getBoundingClientRect();
                 return Math.min(rect.width, rect.height);
             });
         ''', [JsonOutput.toJson(ids)]) as List
@@ -86,7 +74,10 @@ class MobileDesignSteps {
     void controlHeight(String testId, int minimum) {
         assert WebUI.waitForElementVisible(Selectors.byTestId(testId), 10): "${testId} is not on the page"
 
-        Number height = run('return box(arguments[0]).height;', [testId]) as Number
+        Number height = WebUI.executeJavaScript(
+            'return document.querySelector(\'[data-testid="\' + arguments[0] + \'"]\').getBoundingClientRect().height;',
+            [testId]
+        ) as Number
 
         assert height >= minimum: "${testId} is only ${height} px tall"
     }
@@ -96,8 +87,8 @@ class MobileDesignSteps {
         assert WebUI.waitForElementVisible(Selectors.byTestId(testId), 10): "${testId} did not open"
         WebUI.delay(1)
 
-        List values = run('''
-            const rect = box(arguments[0]);
+        List values = WebUI.executeJavaScript('''
+            const rect = document.querySelector('[data-testid="' + arguments[0] + '"]').getBoundingClientRect();
             return [rect.top, rect.bottom, rect.width, window.innerHeight, window.innerWidth];
         ''', [testId]) as List
 
@@ -114,7 +105,10 @@ class MobileDesignSteps {
 
     @Then("the {string} control should be in the lower half of the screen")
     void controlInLowerHalf(String testId) {
-        List values = run('const rect = box(arguments[0]); return [rect.top, window.innerHeight];', [testId]) as List
+        List values = WebUI.executeJavaScript('''
+            const rect = document.querySelector('[data-testid="' + arguments[0] + '"]').getBoundingClientRect();
+            return [rect.top, window.innerHeight];
+        ''', [testId]) as List
 
         assert (values[0] as double) > (values[1] as double) / 2: "${testId} starts at ${values[0]} px, above the middle of the screen"
     }
