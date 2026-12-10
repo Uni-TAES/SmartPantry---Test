@@ -8,6 +8,7 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 import internal.GlobalVariable
+import org.openqa.selenium.Keys
 
 import io.cucumber.java.After
 import io.cucumber.java.en.Given
@@ -283,6 +284,78 @@ class SousChefSteps {
         WebUI.verifyElementChecked(testId('sous-chef-ingredient-sous-chef-rice'), 5)
         WebUI.verifyElementNotPresent(testId('sous-chef-result'), 1)
     }
+    @Then('filtering the Sous-Chef pantry preserves the selected Rice')
+    void verifyPantrySearch() {
+        TestObject search = testId('sous-chef-pantry-search')
+        TestObject rice = testId('sous-chef-ingredient-sous-chef-rice')
+        TestObject carrots = testId('sous-chef-ingredient-sous-chef-carrots')
+
+        WebUI.setText(search, 'CARROT')
+        WebUI.verifyElementVisible(carrots)
+        WebUI.verifyElementNotPresent(rice, 2)
+
+        WebUI.setText(search, 'banana')
+        assert WebUI.waitForElementVisible(
+            element("//*[normalize-space(text())='No pantry ingredients match your search.']"), 5
+        )
+
+        WebUI.sendKeys(search, Keys.chord(Keys.CONTROL, 'a'))
+        WebUI.sendKeys(search, Keys.BACK_SPACE.toString())
+        assert WebUI.waitForElementVisible(rice, 5)
+        WebUI.verifyElementChecked(rice, 5)
+        WebUI.verifyElementVisible(carrots)
+    }
+
+    @Given('two households with different Sous-Chef constraints')
+    void seedTwoHouseholds() {
+        seedHouseholdAndPantry()
+        WebUI.executeJavaScript(
+            '''
+            const state = JSON.parse(localStorage.getItem('profiles'));
+            state.profiles.push({
+                ...state.profiles[0],
+                id: 'sous-chef-second-household',
+                name: 'Second test household',
+                servingCount: 2,
+                dietaryLifestyle: 'Vegetarian',
+                allergies: ['Sesame'],
+                excludedIngredients: ['Mushrooms'],
+                isDefault: false
+            });
+            localStorage.setItem('profiles', JSON.stringify(state));
+            ''',
+            []
+        )
+        WebUI.refresh()
+    }
+
+    @When('I switch to the second household from the Sous-Chef')
+    void switchHousehold() {
+        verifyServingsField('4')
+        changeServings('6')
+
+        TestObject menu = testId('desktop-navigation-profile')
+        assert WebUI.waitForElementClickable(menu, 10)
+        WebUI.click(menu)
+
+        TestObject option = testId('desktop-navigation-profile-option-sous-chef-second-household')
+        assert WebUI.waitForElementClickable(option, 10)
+        WebUI.click(option)
+    }
+
+    @Then('the request uses the second household constraints')
+    void verifySecondHouseholdRequest() {
+        assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
+        assert generationRequests() == [[
+            ingredients: ['Rice'],
+            servings: 2,
+            dietaryLifestyle: 'Vegetarian',
+            allergies: ['Sesame'],
+            excludedIngredients: ['Mushrooms']
+        ]]
+    }
+
+
     @After
     void closeSousChefBrowser() {
         if (browserOpened) {
