@@ -127,21 +127,26 @@ class SousChefSteps {
             window.sousChefTestRequests = [];
             window.fetch = (input, options) => {
                 const url = new URL(input instanceof Request ? input.url : input, location.href);
-                if (url.origin !== location.origin || url.pathname !== '/api/recipes/generate') {
+                if (url.origin !== 'https://generativelanguage.googleapis.com' || !url.pathname.endsWith(':generateContent')) {
                     return originalFetch(input, options);
                 }
                 if (options?.method?.toUpperCase() !== 'POST') {
                     return Promise.resolve(new Response(null, { status: 405 }));
                 }
-                window.sousChefTestRequests.push(JSON.parse(options.body));
-                const response = responses.shift();
-                if (!response) {
+                const payload = JSON.parse(options.body);
+                window.sousChefTestRequests.push(JSON.parse(payload.contents[0].parts[0].text));
+                const result = responses.shift();
+                if (!result) {
                     return Promise.reject(new Error('Unexpected recipe generation request.'));
                 }
-                return Promise.resolve(new Response(JSON.stringify(response.body), {
-                    status: response.status,
-                    headers: { 'Content-Type': 'application/json' }
-                }));
+                if (result.status === 'timeout') {
+                    return Promise.reject(new DOMException('Recipe generation timed out.', 'TimeoutError'));
+                }
+                const text = JSON.stringify(result);
+                return Promise.resolve(new Response(
+                    JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }),
+                    { status: 200, headers: { 'Content-Type': 'application/json' } }
+                ));
             };
             ''',
             [JsonOutput.toJson(responses)]
@@ -163,7 +168,7 @@ class SousChefSteps {
 
     @When('I select only Rice and generate using a fixed recipe response')
     void generateFromRice() {
-        stubGenerationResponses([[status: 200, body: fixedRecipe(4)]])
+        stubGenerationResponses([[status: 'generated', recipe: fixedRecipe(4)]])
         selectRice()
         clickGenerate()
     }
@@ -212,8 +217,8 @@ class SousChefSteps {
     @When('I generate with a simulated timeout followed by a successful recipe')
     void generateWithTimeoutThenSuccess() {
         stubGenerationResponses([
-            [status: 504, body: [error: 'Recipe generation timed out.']],
-            [status: 200, body: [status: 'generated', recipe: fixedRecipe(2)]]
+            [status: 'timeout'],
+            [status: 'generated', recipe: fixedRecipe(2)]
         ])
         clickGenerate()
     }
@@ -242,7 +247,7 @@ class SousChefSteps {
 
     @When('I generate with a fixed recipe for {int} servings')
     void generateForServings(int servings) {
-        stubGenerationResponses([[status: 200, body: [status: 'generated', recipe: fixedRecipe(servings)]]])
+        stubGenerationResponses([[status: 'generated', recipe: fixedRecipe(servings)]])
         clickGenerate()
     }
 
@@ -267,7 +272,7 @@ class SousChefSteps {
 
     @When('I generate with an explicit no-recipe response')
     void generateWithNoRecipe() {
-        stubGenerationResponses([[status: 200, body: [status: 'no_recipe']]])
+        stubGenerationResponses([[status: 'no_recipe', recipe: null]])
         clickGenerate()
     }
 
