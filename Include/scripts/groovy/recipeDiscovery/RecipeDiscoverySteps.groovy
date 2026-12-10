@@ -124,7 +124,7 @@ class RecipeDiscoverySteps {
 
     private List pantryMatches() {
         Map rice = [id: 20444, name: 'rice']
-        Map garlic = [id: 11215, name: 'garlic']
+        Map garlic = [id: 11215, name: 'garlic', amount: 1, unit: 'cloves']
         return [
             [id: 401, title: 'Garlic rice', usedIngredients: [rice], missedIngredients: [garlic]],
             [id: 402, title: 'Plain rice', usedIngredients: [rice]]
@@ -181,6 +181,37 @@ class RecipeDiscoverySteps {
             [ingredients: 'Rice', diet: 'vegan', intolerances: 'Peanut', excluded: 'Onion']
         ]
     }
+
+    @When('I add the missing ingredients from Garlic rice')
+    void addMissingFromGarlicRice() {
+        String card = "//*[@data-testid='recipe-card'][.//*[@data-testid='recipe-card-title' and normalize-space(.)='Garlic rice']]"
+        click(element(card + "//*[@data-testid='recipe-card-add-missing']"))
+    }
+
+    private void verifyShoppingConfirmation(String message) {
+        TestObject notice = element("//*[@data-testid='recipe-shopping-list-message' and contains(normalize-space(.), '${message}')]")
+        assert WebUI.waitForElementVisible(notice, 5)
+    }
+
+    @Then('Recipe Discovery reports one ingredient added')
+    void verifyOneIngredientAdded() {
+        verifyShoppingConfirmation('Shopping list updated: 1 ingredient added.')
+    }
+
+    @Then('Recipe Discovery reports zero new ingredients and one updated entry')
+    void verifyNoNewIngredients() {
+        verifyShoppingConfirmation('Shopping list updated: 0 ingredients added, 1 already on the list updated.')
+    }
+
+    @Then('the shopping list contains only one garlic entry with the combined quantity')
+    void verifyCombinedShoppingQuantity() {
+        click(testId('desktop-navigation-shopping-list'))
+        assert WebUI.waitForElementVisible(testId('shopping-list-item'), 10)
+        assert WebUI.findWebElements(testId('shopping-list-item'), 5).size() == 1
+        WebUI.verifyElementText(testId('shopping-list-item-name'), 'garlic')
+        WebUI.verifyElementText(testId('shopping-list-item-quantity'), '2 cloves')
+    }
+
 
     @After
     void closeBrowser() {
