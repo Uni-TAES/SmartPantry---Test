@@ -284,6 +284,7 @@ class SousChefSteps {
         WebUI.verifyElementChecked(testId('sous-chef-ingredient-sous-chef-rice'), 5)
         WebUI.verifyElementNotPresent(testId('sous-chef-result'), 1)
     }
+
     @Then('filtering the Sous-Chef pantry preserves the selected Rice')
     void verifyPantrySearch() {
         TestObject search = testId('sous-chef-pantry-search')
@@ -353,6 +354,85 @@ class SousChefSteps {
             allergies: ['Sesame'],
             excludedIngredients: ['Mushrooms']
         ]]
+    }
+
+    @When('I enter the Sous-Chef preference {string}')
+    void enterPreference(String preference) {
+        WebUI.setText(testId('sous-chef-preferences'), preference)
+    }
+
+    @When('I generate a recipe with a second response ready for an alternative')
+    void generateWithAlternativeReady() {
+        stubGenerationResponses([
+            [status: 'generated', recipe: fixedRecipe(4)],
+            [status: 'generated', recipe: fixedRecipe(4) + [title: 'Herb rice']]
+        ])
+        clickGenerate()
+        assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
+        WebUI.verifyElementText(element(RESULT + '//h2'), 'Lemon rice')
+    }
+
+    @When('I select Carrots in the Sous-Chef')
+    void selectCarrots() {
+        WebUI.click(testId('sous-chef-ingredient-sous-chef-carrots'))
+    }
+
+    @When('I request another Sous-Chef recipe')
+    void requestAnotherRecipe() {
+        TestObject button = testId('sous-chef-generate-another')
+        assert WebUI.waitForElementClickable(button, 10)
+        WebUI.click(button)
+    }
+
+    @Then('the alternative uses the original Sous-Chef request and previous title')
+    void verifyAlternativeRequest() {
+        assert WebUI.waitForElementVisible(element(RESULT + "//h2[normalize-space(.)='Herb rice']"), 10)
+        List requests = generationRequests()
+        assert requests.size() == 2
+        assert requests[0] == [
+            ingredients: ['Rice'],
+            servings: 4,
+            dietaryLifestyle: 'Vegan',
+            allergies: ['Peanuts'],
+            excludedIngredients: ['Onion'],
+            preferences: 'Keep it mild.'
+        ]
+        assert requests[1] == requests[0] + [previousRecipeTitle: 'Lemon rice']
+    }
+
+    @When('I save the generated recipe without a collection')
+    void saveGeneratedRecipe() {
+        TestObject save = testId('sous-chef-save-recipe')
+        assert WebUI.waitForElementClickable(save, 10)
+        WebUI.click(save)
+
+        TestObject withoutCollection = testId('save-without-collection')
+        assert WebUI.waitForElementClickable(withoutCollection, 10)
+        WebUI.click(withoutCollection)
+        WebUI.verifyElementText(save, 'Recipe saved')
+    }
+
+    @When('I open the recipe book and reload it')
+    void reloadRecipeBook() {
+        WebUI.navigateToUrl(baseUrl + '/recipes/book')
+        assert WebUI.waitForElementVisible(testId('saved-recipe-card'), 10)
+        WebUI.refresh()
+    }
+
+    @Then('I can open the saved generated recipe and see its cooking instructions')
+    void verifySavedRecipe() {
+        String card = "//*[@data-testid='saved-recipe-card'][.//h3[normalize-space(.)='Lemon rice']]"
+        TestObject link = element(card + "//a[normalize-space(.)='View recipe']")
+        assert WebUI.waitForElementClickable(link, 10)
+        WebUI.click(link)
+        assert WebUI.waitForElementVisible(testId('recipe-details-title'), 10)
+        WebUI.verifyElementText(testId('recipe-details-title'), 'Lemon rice')
+
+        TestObject startCooking = testId('recipe-details-start-cooking')
+        assert WebUI.waitForElementClickable(startCooking, 10)
+        WebUI.click(startCooking)
+        assert WebUI.waitForElementVisible(testId('cook-mode-instruction'), 10)
+        WebUI.verifyElementText(testId('cook-mode-instruction'), 'Rinse the rice.')
     }
 
 
