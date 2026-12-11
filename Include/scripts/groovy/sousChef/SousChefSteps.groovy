@@ -17,6 +17,10 @@ import io.cucumber.java.en.When
 
 class SousChefSteps {
     private static final String RESULT = "//*[@data-testid='sous-chef-result']"
+    // The application labels AI recipes after parsing the provider response.
+    // Keep provider fixtures unprefixed so the test verifies that behaviour.
+    private static final String RECIPE_TITLE = '[AI] Lemon rice'
+    private static final String ALTERNATIVE_TITLE = '[AI] Herb rice'
     private final String baseUrl = GlobalVariable.G_APP_URL.toString().replaceAll('/+$', '')
     private boolean browserOpened = false
 
@@ -187,7 +191,7 @@ class SousChefSteps {
 
     @Then('the recipe shows its title, portions, times, measured ingredient and ordered steps')
     void verifyStructuredRecipe() {
-        WebUI.verifyElementText(element(RESULT + '//h2'), 'Lemon rice')
+        WebUI.verifyElementText(element(RESULT + '//h2'), RECIPE_TITLE)
         String summary = WebUI.getText(element(RESULT + '/p'))
         assert summary.contains('4 servings')
         assert summary.contains('5 min prep')
@@ -369,7 +373,7 @@ class SousChefSteps {
         ])
         clickGenerate()
         assert WebUI.waitForElementVisible(testId('sous-chef-result'), 10)
-        WebUI.verifyElementText(element(RESULT + '//h2'), 'Lemon rice')
+        WebUI.verifyElementText(element(RESULT + '//h2'), RECIPE_TITLE)
     }
 
     @When('I select Carrots in the Sous-Chef')
@@ -386,7 +390,7 @@ class SousChefSteps {
 
     @Then('the alternative uses the original Sous-Chef request and previous title')
     void verifyAlternativeRequest() {
-        assert WebUI.waitForElementVisible(element(RESULT + "//h2[normalize-space(.)='Herb rice']"), 10)
+        assert WebUI.waitForElementVisible(element(RESULT + "//h2[normalize-space(.)='${ALTERNATIVE_TITLE}']"), 10)
         List requests = generationRequests()
         assert requests.size() == 2
         assert requests[0] == [
@@ -397,7 +401,7 @@ class SousChefSteps {
             excludedIngredients: ['Onion'],
             preferences: 'Keep it mild.'
         ]
-        assert requests[1] == requests[0] + [previousRecipeTitle: 'Lemon rice']
+        assert requests[1] == requests[0] + [previousRecipeTitle: RECIPE_TITLE]
     }
 
     @When('I save the generated recipe without a collection')
@@ -421,12 +425,12 @@ class SousChefSteps {
 
     @Then('I can open the saved generated recipe and see its cooking instructions')
     void verifySavedRecipe() {
-        String card = "//*[@data-testid='saved-recipe-card'][.//h3[normalize-space(.)='Lemon rice']]"
+        String card = "//*[@data-testid='saved-recipe-card'][.//h3[normalize-space(.)='${RECIPE_TITLE}']]"
         TestObject link = element(card + "//a[normalize-space(.)='View recipe']")
         assert WebUI.waitForElementClickable(link, 10)
         WebUI.click(link)
         assert WebUI.waitForElementVisible(testId('recipe-details-title'), 10)
-        WebUI.verifyElementText(testId('recipe-details-title'), 'Lemon rice')
+        WebUI.verifyElementText(testId('recipe-details-title'), RECIPE_TITLE)
 
         TestObject startCooking = testId('recipe-details-start-cooking')
         assert WebUI.waitForElementClickable(startCooking, 10)
