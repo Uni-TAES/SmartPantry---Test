@@ -460,6 +460,8 @@ class CookModeSteps {
     @When('I finish the recipe')
     void finishRecipe() {
         click('cook-mode-finish')
+		visible('meal-summary')
+		click('meal-summary-skip')
     }
 
     @Then('the recipe completion message should be displayed')
