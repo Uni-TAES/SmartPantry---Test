@@ -67,7 +67,7 @@ class MobileDataSteps {
         recordDownloads()
     }
 
-    @When('I export my data')
+    @When('I export my data from the phone')
     void exportData() {
         assert WebUI.waitForElementClickable(Selectors.byTestId('export-button'), TIMEOUT) : 'Expected the export button'
         WebUI.click(Selectors.byTestId('export-button'))

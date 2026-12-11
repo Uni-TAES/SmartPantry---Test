@@ -10,7 +10,7 @@ Feature: Export, import and switch profiles on mobile
     And my phone screen is 390 by 844 pixels
     And I open the data import settings
     And my phone can share files
-    When I export my data
+    When I export my data from the phone
     Then the export should be shared as a JSON file
 
   @Core
@@ -20,7 +20,7 @@ Feature: Export, import and switch profiles on mobile
     And I open the data import settings
     And my phone can share files
     And I cancel the share sheet
-    When I export my data
+    When I export my data from the phone
     Then no export message should be shown
 
   @Core
@@ -29,7 +29,7 @@ Feature: Export, import and switch profiles on mobile
     And my phone screen is 390 by 844 pixels
     And I open the data import settings
     And downloads are recorded instead of saved
-    When I export my data
+    When I export my data from the phone
     Then the export should be downloaded as a JSON file
 
   @Core
