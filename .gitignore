@@ -21,3 +21,7 @@ build
 
 .cache
 .DS_Store
+
+failed-all-features.txt
+
+settings/external/com.katalon.plugin.report.properties
