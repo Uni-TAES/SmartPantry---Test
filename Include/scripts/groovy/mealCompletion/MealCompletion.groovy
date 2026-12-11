@@ -122,7 +122,7 @@ class MealCompletion {
     @Then('the Start Cooking button should be disabled')
     def verifyStartCookingDisabled() {
         WebUI.verifyElementHasAttribute(byTestId('recipe-details-start-cooking'), 'disabled', 5)
-        WebUI.verifyElementVisible(byTestId('recipe-details-missing-to-cook'))
+        WebUI.verifyElementVisible(byTestId('recipe-details-missing-ingredients'))
     }
 
     // ---------- Meal summary ----------
