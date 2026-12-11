@@ -22,7 +22,9 @@ GlobalVariable.G_APP_URL
 
 ### 3. Configure the Global Variable
 
-Before running the tests, create a global variable in the **Default** or another Katalon Execution Profile with the following configuration:
+`G_APP_URL` is already set in the `default` and `SmartPantry` execution profiles (`https://localhost:5173`). Change it only if the app runs on another address.
+
+To create it in another Katalon Execution Profile, use:
 
 | Property | Value |
 |---|---|
@@ -52,7 +54,7 @@ Some features replace API responses in the browser so that they do not consume A
 
 ### Test suites
 
-The suite layout below is introduced by [PR #36](https://github.com/Uni-TAES/SmartPantry---Test/pull/36). Until it is merged, these suites are available on `chore/katalon-cleanup-and-suites`; after the merge, update your local `main` to obtain them.
+The suites are stored in `Test Suites` and use the test cases under `Test Cases/Areas`.
 
 Run a suite from **Test Suites** in Katalon Studio: open it, choose a browser and execution profile, then click **Run**.
 
@@ -63,7 +65,7 @@ Run a suite from **Test Suites** in Katalon Studio: open it, choose a browser an
 | `Pantry` | `Areas/Pantry` | PantryItemsDisplay, EditProduct, RemovePantryProduct, CreateCategory, ExpirationDates, ExpirationAlerts, BarcodeFallback |
 | `ShoppingList` | `Areas/ShoppingList` | ShoppingList, EditShoppingItem, RemoveShoppingListItem, MarkPurchasedItems, TransferPurchasedItems |
 | `ProfilesAndSettings` | `Areas/ProfilesAndSettings` | Onboarding, ProfileManagement, UpdateProfile, ProfileDeletion, ProfileSwitcher, Settings, Navigation |
-| `RecipesAndSousChef` | `Areas/RecipesAndSousChef` | RecipeSearch, RecipeDiscovery, ExpiringRecipes, RecipeMissingIngredients, AddMissingIngredients, OfflineRecipes, SousChef, SousChefIngredientsAndProfile, SousChefRegenerateAndSave, SousChefRetryAndServings |
+| `RecipesAndSousChef` | `Areas/RecipesAndSousChef` | RecipeSearch, RecipeDiscovery, ExpiringRecipes, RecipeMissingIngredients, AddMissingIngredients, OfflineRecipes, SousChef, SousChefIngredientsAndProfile, SousChefRegenerateAndSave, SousChefRetryAndServings, UiPolish |
 | `CookMode` | `Areas/CookMode` | CookMode, MealCompletion |
 | `DataAndOffline` | `Areas/DataAndOffline` | ImportValidation, ImportOverwrite, ImportMerge, MobileDataPortability, MobileFirstDesign, OfflineFirst |
 
