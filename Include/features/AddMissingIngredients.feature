@@ -49,7 +49,7 @@ Feature: US55 - Add missing ingredients from a recipe
     And I search for recipes
     And I add the missing ingredients of "Baked Custard" to the shopping list
     And I add the missing ingredients of "Baked Custard" to the shopping list
-    Then I should see the shopping list confirmation "Shopping list updated: 2 already on the list updated."
+    Then I should see the shopping list confirmation "Shopping list updated: 0 ingredients added, 2 already on the list updated."
     When I open the shopping list
     Then the shopping list should show 2 items
     And the shopping list item "brown sugar" should show quantity "1 cup"
