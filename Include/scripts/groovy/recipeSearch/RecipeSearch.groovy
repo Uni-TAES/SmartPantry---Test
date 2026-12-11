@@ -135,11 +135,21 @@ class RecipeSearch {
     ]
 
     // GET /recipes/{id}/information. Spoonacular adds lines it could not
-    // recognise with id -1; the app must leave them out.
+    // recognise with id -1; the app must leave them out. Every recipe has two
+    // preparation steps, so Cook Mode can be used (US45-US65).
     private static final Map INFORMATION = SEARCH_RESULTS.collectEntries { Map result ->
         Map info = result.findAll { key, value -> !(key in ['usedIngredients', 'missedIngredients', 'unusedIngredients']) }
-        info.extendedIngredients = (result.usedIngredients + result.missedIngredients).sort { it.name } +
+        List ingredients = (result.usedIngredients + result.missedIngredients).sort { it.name }
+        info.extendedIngredients = ingredients +
             [[id: -1, name: 'other things needed', amount: 4, unit: 'servings', image: null]]
+        info.analyzedInstructions = [[
+            name: '',
+            steps: [
+                [number: 1, step: 'Prepare the ingredients.',
+                    ingredients: ingredients.collect { [id: it.id, name: it.name] }],
+                [number: 2, step: 'Cook and serve.', ingredients: []]
+            ]
+        ]]
         [(result.id.toString()): info]
     }
 
