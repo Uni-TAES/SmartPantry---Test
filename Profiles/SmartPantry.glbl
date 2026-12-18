@@ -13,7 +13,7 @@
    </GlobalVariableEntity>
    <GlobalVariableEntity>
       <description></description>
-      <initValue>'https://localhost:4173'</initValue>
+      <initValue>'http://localhost:4173'</initValue>
       <name>G_PREVIEW_URL</name>
       <protected>false</protected>
       <valueType>STRING</valueType>
