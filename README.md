@@ -68,10 +68,13 @@ Run a suite from **Test Suites** in Katalon Studio: open it, choose a browser an
 | `RecipesAndSousChef` | `Areas/RecipesAndSousChef` | RecipeSearch, RecipeDiscovery, ExpiringRecipes, RecipeMissingIngredients, AddMissingIngredients, OfflineRecipes, SousChef, SousChefIngredientsAndProfile, SousChefRegenerateAndSave, SousChefRetryAndServings, UiPolish |
 | `CookMode` | `Areas/CookMode` | CookMode, MealCompletion |
 | `DataAndOffline` | `Areas/DataAndOffline` | ImportValidation, ImportOverwrite, ImportMerge, MobileDataPortability, MobileFirstDesign, OfflineFirst |
+| `Pwa` | `Areas/Pwa` | Pwa (needs the production build running, see below) |
 
 Test case paths in the table are relative to **Test Cases**. Feature names omit the `.feature` extension.
 
 Use `Smoke` for a quick check after a change, an area suite when you touch that part of the app, and `TestesMain` before merging. `TestesMain` runs the whole feature folder, so new features are included automatically. Area suites list their features explicitly and use `CONTINUE_ON_FAILURE`, allowing the next feature to run after a failure; check the final results rather than assuming that reaching the end means everything passed.
+
+The `Pwa` suite is different: the service worker only runs in the production build, so it uses `G_PREVIEW_URL` (`http://localhost:4173`, already set in both profiles). In the app run `yarn build && yarn preview` and keep it open, then run the suite. Because `TestesMain` runs every feature, a full run also needs `yarn preview` running next to the dev server. Katalon cannot put the browser offline, so the offline reload itself is checked manually in DevTools.
 
 ### Running a single feature
 
